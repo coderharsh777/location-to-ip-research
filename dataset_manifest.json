@@ -1,0 +1,131 @@
+{
+  "dataset_name": "DB-IP Lite IP to City",
+  "release_identifier": {
+    "value": "2026-10",
+    "status": "inferred_from_local_filename"
+  },
+  "original_file_path": "D:\\Projects\\spiderfoot-4.0\\dbip-city-lite-2026-10.csv\\dbip-city-lite-2026-10.csv",
+  "file_size_bytes": 692751220,
+  "sha256": {
+    "value": "28f4b1e7ddcf8d88768383d6b3140b4eac726b27448d1eb94a99a97637352711",
+    "status": "verified_by_chunked_read"
+  },
+  "date_inspected": "2026-12-04",
+  "csv_structure": {
+    "header_row": false,
+    "field_count": 8,
+    "fields": [
+      {
+        "position": 1,
+        "name": "ip_start",
+        "observed_type": "IPv4 or IPv6 address string"
+      },
+      {
+        "position": 2,
+        "name": "ip_end",
+        "observed_type": "IPv4 or IPv6 address string"
+      },
+      {
+        "position": 3,
+        "name": "continent",
+        "observed_type": "text code"
+      },
+      {
+        "position": 4,
+        "name": "country",
+        "observed_type": "text code"
+      },
+      {
+        "position": 5,
+        "name": "region",
+        "observed_type": "text; may be empty"
+      },
+      {
+        "position": 6,
+        "name": "city",
+        "observed_type": "text; may be empty"
+      },
+      {
+        "position": 7,
+        "name": "lat",
+        "observed_type": "decimal text"
+      },
+      {
+        "position": 8,
+        "name": "lon",
+        "observed_type": "decimal text"
+      }
+    ],
+    "status": "inferred_from_sample_and_existing_derived_file_headers"
+  },
+  "source_url": {
+    "value": "https://db-ip.com/db/download/ip-to-city-lite",
+    "status": "official_dataset_page_verified_local_file_provenance_unconfirmed"
+  },
+  "license": {
+    "value": "CC BY 4.0 for DB-IP Lite, according to the official dataset page",
+    "status": "official_terms_checked_local_artifact_coverage_not_verified",
+    "attribution_status": "required_by_vendor_terms_local_artifact_compliance_not_verified"
+  },
+  "verification_status": {
+    "file_presence_and_size": "verified",
+    "sha256": "verified",
+    "headerless_eight_field_layout": "observed_in_sample",
+    "ipv4_and_ipv6_presence": "ipv4_observed_in_first_100000_records_ipv6_observed_at_file_tail",
+    "sample_validation": {
+      "records_read": 100000,
+      "wrong_field_count": 0,
+      "invalid_address_ranges": 0,
+      "reversed_ranges": 0,
+      "ipv4_records": 100000,
+      "ipv6_records": 0,
+      "invalid_coordinates": 0,
+      "missing_coordinates": 0,
+      "missing_geographic_values": {
+        "city": 2,
+        "region": 114
+      },
+      "unknown_country_codes": {
+        "ZZ": 2
+      },
+      "records_missing_city_or_region": 114,
+      "exact_duplicate_rows": 0,
+      "descending_starts": 0,
+      "overlap_candidates": 0
+    },
+    "full_streaming_validation": {
+      "status": "completed",
+      "date": "2026-12-04",
+      "records_read": 7786864,
+      "valid_records": 7786864,
+      "malformed_rows": 0,
+      "ipv4_records": 3620434,
+      "ipv6_records": 4166430,
+      "invalid_ip_addresses": 0,
+      "mixed_address_families": 0,
+      "reversed_ranges": 0,
+      "invalid_coordinates": 0,
+      "missing_coordinates": 0,
+      "missing_city": 82,
+      "missing_region": 34667,
+      "unknown_country_codes": {
+        "ZZ": 18
+      },
+      "duplicate_ranges_reported": 0,
+      "duplicate_detection_limitation": "Only adjacent identical ranges are counted; this is not a global exact duplicate count.",
+      "overlapping_ranges_reported": 0,
+      "out_of_order_ranges": 0,
+      "range_overlap_check_complete": true,
+      "duration_seconds": 237.118,
+      "dataset_geographic_accuracy": "not assessed"
+    },
+    "full_dataset_integrity": "full streaming validation completed for implemented structural and range checks; provenance and geographic accuracy are not certified",
+    "dataset_release_and_source": "filename_suggests_october_2026_vendor_release_not_independently_confirmed",
+    "license_for_local_copy": "pending_provenance_confirmation"
+  },
+  "notes": [
+    "The SHA-256 was calculated by reading the file sequentially in 8 MiB chunks; the CSV was not loaded into memory.",
+    "The full streaming validation checks structural and range properties only; it does not establish dataset provenance or geographic accuracy.",
+    "Geolocation coordinates are approximate dataset associations and do not prove physical device location."
+  ]
+}

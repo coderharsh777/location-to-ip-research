@@ -1,0 +1,132 @@
+{
+  "fixture_type": "milestone003_phase1_synthetic",
+  "geographic_scope": {
+    "country_code": "PK",
+    "synthetic": true,
+    "country": "Pakistan",
+    "region": "Synthetic Pakistan Region",
+    "city": "Synthetic Pakistan City",
+    "latitude": 30.0,
+    "longitude": 70.0,
+    "physical_location_verified": false
+  },
+  "evidence": [
+    {
+      "evidence_id": "synthetic-pk-bgp-a",
+      "evidence_type": "BGP",
+      "source_name": "Synthetic collector A",
+      "source_record_reference": "synthetic/RRC-A/1",
+      "source_url": null,
+      "retrieved_at_utc": "2026-01-01T01:00:00Z",
+      "observed_at_utc": "2026-01-01T00:00:00Z",
+      "observed_at_original_text": "2026-01-01T00:00:00Z",
+      "source_snapshot_id": "synthetic-snapshot-a",
+      "source_lineage": "Synthetic collector A",
+      "independence_group": "synthetic-a",
+      "terms_status": "UNRESOLVED",
+      "source_permission_status": "NOT_REVIEWED",
+      "timestamp_precision": {
+        "observed_at": "second"
+      },
+      "limitations": [
+        "Synthetic route observation only",
+        "Not evidence of physical location"
+      ]
+    },
+    {
+      "evidence_id": "synthetic-pk-bgp-b",
+      "evidence_type": "BGP",
+      "source_name": "Synthetic collector B",
+      "source_record_reference": "synthetic/RRC-B/1",
+      "source_url": null,
+      "retrieved_at_utc": "2026-01-02T01:00:00Z",
+      "observed_at_utc": "2026-01-02T00:00:00Z",
+      "observed_at_original_text": "2026-01-02T00:00:00Z",
+      "source_snapshot_id": "synthetic-snapshot-b",
+      "source_lineage": "Synthetic collector B",
+      "independence_group": "synthetic-b",
+      "terms_status": "UNRESOLVED",
+      "source_permission_status": "NOT_REVIEWED",
+      "timestamp_precision": {
+        "observed_at": "second"
+      },
+      "limitations": [
+        "Synthetic route observation only",
+        "Not evidence of physical location"
+      ]
+    }
+  ],
+  "ip_ranges": {
+    "ipv4": {
+      "candidate": [
+        "198.51.100.10",
+        "198.51.100.200"
+      ],
+      "less_specific_prefix": "198.51.100.0/24",
+      "more_specific_prefix": "198.51.100.64/26",
+      "moas_prefix": "198.51.100.64/26"
+    },
+    "ipv6": {
+      "candidate": [
+        "2001:db8:1200:0::10",
+        "2001:db8:1200:2:ffff:ffff:ffff:fffe"
+      ],
+      "less_specific_prefix": "2001:db8:1200::/48",
+      "more_specific_prefix": "2001:db8:1200:1::/64"
+    }
+  },
+  "observations": [
+    {
+      "evidence_id": "synthetic-pk-bgp-a",
+      "observed_prefix": "198.51.100.0/24",
+      "address_family": 4,
+      "collector": "Synthetic-RRC-A",
+      "peer": "synthetic-peer-a",
+      "origin_asns": [
+        64510
+      ],
+      "observation_type": "rib",
+      "routing_status": "observed",
+      "observed_at_utc": "2026-01-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "synthetic-pk-bgp-b",
+      "observed_prefix": "198.51.100.0/24",
+      "address_family": 4,
+      "collector": "Synthetic-RRC-B",
+      "peer": "synthetic-peer-b",
+      "origin_asns": [
+        64510,
+        64511
+      ],
+      "observation_type": "rib",
+      "routing_status": "observed",
+      "observed_at_utc": "2026-01-02T00:00:00Z"
+    },
+    {
+      "evidence_id": "synthetic-pk-bgp-withdrawal",
+      "observed_prefix": "198.51.100.64/26",
+      "address_family": 4,
+      "collector": "Synthetic-RRC-A",
+      "peer": "synthetic-peer-a",
+      "origin_asns": [],
+      "observation_type": "withdraw",
+      "routing_status": "withdrawn",
+      "observed_at_utc": "2026-01-03T00:00:00Z"
+    }
+  ],
+  "candidate_metadata": {
+    "complete": {
+      "total": 3,
+      "returned": 3,
+      "truncated": false,
+      "complete_input": true
+    },
+    "truncated": {
+      "total": 10,
+      "returned": 3,
+      "truncated": true,
+      "complete_input": false
+    }
+  }
+}

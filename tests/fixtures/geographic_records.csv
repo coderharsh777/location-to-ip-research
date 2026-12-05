@@ -1,0 +1,8 @@
+10.0.0.0,10.255.255.255,NA,US,Test Region,Near City,0,0
+2001:db8::,2001:db8::ffff,NA,US,Test Region,IPv6 City,0,0
+192.0.2.0,192.0.2.255,NA,US,Far Region,Far City,1,0
+198.51.100.0,198.51.100.255,NA,US,Boundary Region,Boundary City,0.1,0
+203.0.113.0,203.0.113.255,NA,US,Test Region,Missing Coordinate,,0
+203.0.113.10,203.0.113.20,NA,US,Test Region,Invalid Coordinate,not-a-latitude,0
+bad-ip,203.0.113.30,NA,US,Test Region,Invalid Range,0,0
+203.0.113.40,203.0.113.50

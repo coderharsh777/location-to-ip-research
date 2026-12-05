@@ -1,0 +1,39 @@
+{
+  "source": "D:\\Projects\\spiderfoot-4.0\\dbip-city-lite-2026-10.csv\\dbip-city-lite-2026-10.csv",
+  "records_read": 7786864,
+  "valid_records": 7786864,
+  "malformed_rows": 0,
+  "ipv4_records": 3620434,
+  "ipv6_records": 4166430,
+  "invalid_ip_addresses": 0,
+  "mixed_address_families": 0,
+  "reversed_ranges": 0,
+  "invalid_coordinates": 0,
+  "missing_coordinates": 0,
+  "missing_geographic_values": {
+    "city": 82,
+    "region": 34667
+  },
+  "unknown_country_codes": {
+    "ZZ": 18
+  },
+  "duplicate_ranges": 0,
+  "overlapping_ranges": 0,
+  "out_of_order_ranges": 0,
+  "range_overlap_check_complete": true,
+  "sample_limit": null,
+  "reached_end_of_file": true,
+  "full_file_read": true,
+  "full_dataset_integrity_claimed": false,
+  "execution": {
+    "command": "python -m location_ip_research.dataset_validator <dataset> --full",
+    "elapsed_seconds": 237.118,
+    "elapsed_human": "0:03:57",
+    "return_code": 0
+  },
+  "count_interpretation": {
+    "duplicate_ranges": "Counts only exact ranges identical to the immediately preceding range of the same address family; this is adjacency-limited, not a global exact duplicate count.",
+    "overlapping_ranges": "Counts each range row that intersects at least one earlier range, not every intersecting pair. The check is complete for this input because no out-of-order starts were found.",
+    "geographic_accuracy": "Not assessed. Dataset associations do not prove physical device, user, or subscriber location."
+  }
+}
