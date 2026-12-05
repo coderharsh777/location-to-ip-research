@@ -138,6 +138,25 @@ Milestone 001 and 002 files remains based on the recorded implementation
 workflow and SHA-256 checks for the two explicitly reused modules. It is not
 independently provable from Git in the current workspace.
 
+### Post-acceptance Git baseline (created after Phase 1 validation)
+
+After the historical implementation and validation period, a Git repository
+was initialized for the project. The initial commit is `325adf1` on branch
+`main`, with the commit message `Feature 003 - Documentation of ASN and ISP
+config`.
+
+The initial commit reported `46` committed files with `6,531` insertions.
+The configured remote is
+[https://github.com/coderharsh777/location-to-ip-research.git](https://github.com/coderharsh777/location-to-ip-research.git).
+Push output reported successful creation of remote `main`.
+
+This information is a post-acceptance baseline, not independent remote
+verification. Git history begins with this initial commit and cannot establish
+historical changes, file integrity, or repository state before `325adf1`. The
+original Phase 1 implementation and validation occurred while Git was
+unavailable, so the acceptance status remains
+`PHASE_1_ACCEPTED_WITH_DOCUMENTED_GIT_TRACEABILITY_LIMITATION`.
+
 ## Prohibited activities not performed
 
 The Phase 1 implementation and validation did not perform:
