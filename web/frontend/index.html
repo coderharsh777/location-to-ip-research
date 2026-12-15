@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Local geographic IP prefix research dashboard">
+    <title>Location-to-IP Research System</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+    <script src="/static/vendor/leaflet/leaflet.js" defer></script>
+    <script src="/static/csv-export.js" defer></script>
+    <script src="/static/map-view.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar" id="primary-sidebar" aria-label="Primary navigation">
+      <a class="sidebar-brand" href="#dashboard" aria-label="Location-to-IP Research dashboard">
+        <span class="brand-symbol" aria-hidden="true"><span>L</span><i>2</i></span>
+        <span class="brand-copy">
+          <strong>Location-to-IP</strong>
+          <small>RESEARCH SYSTEM</small>
+        </span>
+      </a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="sidebar-nav">
+        <a class="nav-link is-active" href="#dashboard" data-nav-target="dashboard" aria-current="page">
+          <span class="nav-icon nav-icon-grid" aria-hidden="true"></span>Dashboard
+        </a>
+        <a class="nav-link" href="#geographic-discovery" data-nav-target="geographic-discovery">
+          <span class="nav-icon nav-icon-pin" aria-hidden="true"></span>Geographic Discovery
+        </a>
+        <a class="nav-link" href="#research-results" data-nav-target="research-results">
+          <span class="nav-icon nav-icon-pulse" aria-hidden="true"></span>Research Results
+        </a>
+        <a class="nav-link" href="#dataset-information" data-nav-target="dataset-information">
+          <span class="nav-icon nav-icon-database" aria-hidden="true"></span>Dataset Information
+        </a>
+        <a class="nav-link" href="#methodology" data-nav-target="methodology">
+          <span class="nav-icon nav-icon-info" aria-hidden="true"></span>About / Methodology
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="local-indicator" aria-hidden="true"></span>
+        <span><strong>LOCAL ENVIRONMENT</strong><small>No candidate IP connections</small></span>
+      </div>
+    </aside>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="nav-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="primary-sidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header-title">
+          <p class="eyebrow">LOCATION-TO-IP RESEARCH SYSTEM</p>
+          <h1>Geospatial intelligence workspace</h1>
+        </div>
+        <div class="header-state">
+          <div class="header-status-block">
+            <span class="status-label">LOCAL API</span>
+            <div class="api-state" id="api-status" data-state="checking" role="status" aria-live="polite">
+              <span class="state-dot" aria-hidden="true"></span>
+              <span id="api-status-text">Checking local API</span>
+            </div>
+          </div>
+          <div class="header-status-block dataset-status" id="dataset-status" data-state="pending" role="status" aria-live="polite">
+            <span class="status-label">DATASET / PROVENANCE</span>
+            <strong id="dataset-status-text">Awaiting search</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell" id="dashboard">
+      <section class="intro-row" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow page-kicker"><span class="live-pulse" aria-hidden="true"></span>GEOGRAPHIC DISCOVERY <span class="kicker-divider">/</span> LOCAL DATA</p>
+          <h2 id="page-title">Explore geographic IP associations</h2>
+          <p class="intro-copy">
+            Search the configured DB-IP dataset for ranges associated with a coordinate and radius.
+            Results are research associations, not verified device locations.
+          </p>
+        </div>
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">⌁</span>
+          <span><strong>Private by design</strong><small>Runs locally. No candidate IPs are contacted.</small></span>
+        </div>
+      </section>
+
+      <section class="search-panel panel" id="geographic-discovery" aria-labelledby="search-title">
+        <div class="search-panel-top">
+          <div class="panel-heading">
+            <span class="section-index">01</span>
+            <div>
+              <p class="eyebrow">SEARCH PARAMETERS</p>
+              <h2 id="search-title">Define a search area</h2>
+            </div>
+          </div>
+          <p class="panel-description">Enter a coordinate and radius. IPv4 and IPv6 records are evaluated together.</p>
+        </div>
+        <form id="discovery-form" novalidate>
+          <div class="search-fields">
+            <div class="field-group">
+              <label for="latitude">Latitude <span class="coordinate-hint">−90 to 90</span></label>
+              <input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" inputmode="decimal" placeholder="e.g. 24.8607" required>
+            </div>
+            <div class="field-group">
+              <label for="longitude">Longitude <span class="coordinate-hint">−180 to 180</span></label>
+              <input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" inputmode="decimal" placeholder="e.g. 67.0011" required>
+            </div>
+            <div class="field-group">
+              <label for="radius-km">Search radius <span class="coordinate-hint">up to 500 km</span></label>
+              <div class="input-with-unit">
+                <input id="radius-km" name="radius_km" type="number" step="any" min="0" max="500" inputmode="decimal" placeholder="e.g. 5" required>
+                <span>km</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" id="search-button" type="submit">
+                <span class="button-spinner" id="search-spinner" aria-hidden="true" hidden></span>
+                <span id="search-button-label">Start discovery</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="button button-quiet" id="clear-result" type="button">Reset search</button>
+            </div>
+          </div>
+          <p class="validation-note">Values are sent as entered. No location or radius is preselected.</p>
+          <div id="request-message" class="request-message" role="alert" hidden></div>
+        </form>
+        <p id="live-status" class="sr-only" aria-live="polite"></p>
+      </section>
+
+      <section class="metric-grid dashboard-metrics" aria-label="Latest search statistics">
+        <article class="metric-card metric-primary">
+          <span class="metric-label">Total candidates</span>
+          <strong class="metric-value" id="summary-total">—</strong>
+          <span class="metric-detail">Matching both address families</span>
+          <span class="metric-accent" aria-hidden="true"></span>
+        </article>
+        <article class="metric-card metric-ipv4">
+          <span class="metric-label">IPv4 candidates</span>
+          <strong class="metric-value" id="summary-ipv4-total">—</strong>
+          <span class="metric-detail" id="summary-ipv4-returned">From the latest result</span>
+          <span class="metric-accent" aria-hidden="true"></span>
+        </article>
+        <article class="metric-card metric-ipv6">
+          <span class="metric-label">IPv6 candidates</span>
+          <strong class="metric-value" id="summary-ipv6-total">—</strong>
+          <span class="metric-detail" id="summary-ipv6-returned">From the latest result</span>
+          <span class="metric-accent" aria-hidden="true"></span>
+        </article>
+        <article class="metric-card metric-duration">
+          <span class="metric-label">Search duration</span>
+          <strong class="metric-value" id="summary-duration">—</strong>
+          <span class="metric-detail">Discovery engine processing time</span>
+          <span class="metric-accent" aria-hidden="true"></span>
+        </article>
+      </section>
+
+      <section class="panel map-panel" id="map-panel" aria-labelledby="map-title">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow"><span class="section-index">02</span> / GEOGRAPHIC VIEW</p>
+            <h2 id="map-title">Association map</h2>
+          </div>
+          <span class="candidate-total map-count-pill" id="map-marker-count">No search yet</span>
+        </div>
+        <p class="map-caveat" id="map-description">Map markers represent approximate geographic associations from the DB-IP dataset. They do not establish the physical location of an IP address, network device, subscriber or user.</p>
+        <div class="map-toolbar">
+          <div class="map-legend" aria-label="Map marker legend">
+            <span><i class="map-legend-symbol map-legend-search-centre" aria-hidden="true"></i>Search centre</span>
+            <span><i class="map-legend-symbol map-legend-ipv4" aria-hidden="true"></i>IPv4 association</span>
+            <span><i class="map-legend-symbol map-legend-ipv6" aria-hidden="true"></i>IPv6 association</span>
+            <span><i class="map-legend-symbol map-legend-radius" aria-hidden="true"></i>Search radius</span>
+          </div>
+          <span class="map-grid-key">No basemap · local coordinates only</span>
+        </div>
+        <div class="map-stage">
+          <div
+            id="discovery-map"
+            role="region"
+            aria-label="Interactive map of the search centre and candidate associations"
+            aria-describedby="map-description"
+            tabindex="0"
+          ></div>
+          <p class="map-empty-state" id="map-empty-state" role="note">
+            <span class="empty-map-icon" aria-hidden="true">⌖</span>
+            <strong>Map ready for your search</strong>
+            <span>Run a geographic search to display the supplied centre and valid candidate coordinates.</span>
+          </p>
+        </div>
+        <p class="map-status" id="map-status" role="status" aria-live="polite">Map is ready for a geographic search.</p>
+      </section>
+
+      <div id="results-section" class="results-section" hidden>
+        <section class="panel summary-panel" aria-labelledby="summary-title">
+          <div class="result-heading">
+            <div>
+              <p class="eyebrow">03 / SEARCH SUMMARY</p>
+              <h2 id="summary-title">Discovery overview</h2>
+              <p class="result-identity">Search <code id="current-search-id"></code><span id="current-search-point"></span></p>
+            </div>
+            <div class="result-tools">
+              <span class="result-state"><span class="state-dot" aria-hidden="true"></span> Complete</span>
+              <button class="button button-export" id="export-csv" type="button" disabled>Export CSV</button>
+            </div>
+          </div>
+          <div class="truncation-warning" id="truncation-warning" role="status" hidden>
+            <span aria-hidden="true">!</span>
+            <p><strong>Results are truncated.</strong> The retained candidate arrays are not exhaustive.</p>
+          </div>
+          <p class="export-message" id="export-message" role="status" aria-live="polite" hidden></p>
+          <div class="summary-baseline">
+            <div><span>Returned candidates</span><strong id="summary-returned"></strong></div>
+            <div><span>Search radius</span><strong id="summary-radius"></strong></div>
+            <div><span>Records examined</span><strong id="summary-records"></strong></div>
+            <div><span>Retention status</span><strong id="summary-truncation"></strong></div>
+          </div>
+        </section>
+
+        <section class="panel candidates-panel" id="research-results" aria-labelledby="candidate-title">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">04 / CANDIDATE RANGES</p>
+              <h2 id="candidate-title">Research results</h2>
+            </div>
+            <span class="candidate-total" id="candidate-family-count"></span>
+          </div>
+          <p class="candidate-explainer">Both families were evaluated in one search. Filters only change the visible table; CSV export includes all retained candidates.</p>
+          <div class="family-tabs" role="tablist" aria-label="Filter candidates by address family">
+            <button class="family-tab is-active" id="tab-ipv4" type="button" role="tab" aria-selected="true" aria-controls="candidate-panel" data-family="ipv4">IPv4 <span id="tab-ipv4-count"></span></button>
+            <button class="family-tab" id="tab-ipv6" type="button" role="tab" aria-selected="false" aria-controls="candidate-panel" data-family="ipv6" tabindex="-1">IPv6 <span id="tab-ipv6-count"></span></button>
+          </div>
+          <div id="candidate-panel" role="tabpanel" aria-labelledby="tab-ipv4">
+            <div class="empty-state" id="candidate-empty" hidden>
+              <span aria-hidden="true">∅</span>
+              <strong id="empty-title">No returned candidates</strong>
+              <p id="empty-copy">There are no candidate ranges for this address family in the current result.</p>
+            </div>
+            <div class="table-scroll" id="candidate-table-region" role="region" aria-label="Candidate IP ranges" tabindex="0">
+              <table class="candidate-table">
+                <thead>
+                  <tr>
+                    <th scope="col">IP start</th>
+                    <th scope="col">IP end</th>
+                    <th scope="col">Country</th>
+                    <th scope="col">Region</th>
+                    <th scope="col">City</th>
+                    <th scope="col">Coordinates</th>
+                    <th scope="col">Distance</th>
+                    <th scope="col">Classification</th>
+                  </tr>
+                </thead>
+                <tbody id="candidate-table-body"></tbody>
+              </table>
+            </div>
+            <div class="pagination" id="pagination" hidden>
+              <span id="page-info"></span>
+              <div>
+                <button class="button button-small" id="previous-page" type="button" aria-label="Previous results page">Previous</button>
+                <button class="button button-small" id="next-page" type="button" aria-label="Next results page">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel provenance-panel" id="dataset-information" aria-labelledby="provenance-title">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">05 / DATASET PROVENANCE</p>
+              <h2 id="provenance-title">Source and verification</h2>
+            </div>
+            <span class="provenance-chip" id="provenance-chip"></span>
+          </div>
+          <p class="provenance-caveat">A matching path is not proof of dataset authenticity or geographic accuracy.</p>
+          <dl class="provenance-grid">
+            <div><dt>Dataset</dt><dd id="prov-dataset-name"></dd></div>
+            <div><dt>Release identifier</dt><dd id="prov-release"></dd></div>
+            <div><dt>Manifest / path status</dt><dd id="prov-path-status"></dd></div>
+            <div><dt>Manifest verification status</dt><dd id="prov-release-source"></dd></div>
+            <div><dt>SHA-256</dt><dd class="hash-value" id="prov-sha"></dd></div>
+            <div><dt>Checksum verification</dt><dd id="prov-checksum"></dd></div>
+            <div><dt>License status</dt><dd id="prov-license"></dd></div>
+            <div><dt>Attribution status</dt><dd id="prov-attribution"></dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="limitations-panel" id="methodology" aria-labelledby="limitations-title">
+        <div class="limitations-heading">
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <div>
+            <p class="eyebrow">INTERPRETATION &amp; METHODOLOGY</p>
+            <h2 id="limitations-title">Research limitations</h2>
+          </div>
+        </div>
+        <p class="methodology-copy">The application compares the search coordinates with approximate geographic associations in the configured DB-IP dataset. It does not verify physical locations, network ownership, or subscriber identity.</p>
+        <ul class="limitations-list">
+          <li>Candidate geographic association is not a verified physical device location.</li>
+          <li>IP allocation or registration does not prove a subscriber's physical location.</li>
+          <li>Dataset coordinates may be inaccurate or approximate.</li>
+          <li>Results may be truncated by the configured candidate limit.</li>
+          <li>This dashboard does not perform IP scanning or probing.</li>
+          <li>No live RDAP, BGP, or SpiderFoot enrichment is currently performed.</li>
+        </ul>
+      </section>
+      <footer class="page-footer">
+        <span>Location-to-IP Research · Local interface</span>
+        <span>Approximate associations only · No network probing</span>
+      </footer>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="Quick navigation">
+      <a href="#dashboard" data-nav-target="dashboard" aria-current="page"><span class="nav-icon nav-icon-grid" aria-hidden="true"></span><span>Home</span></a>
+      <a href="#geographic-discovery" data-nav-target="geographic-discovery"><span class="nav-icon nav-icon-pin" aria-hidden="true"></span><span>Search</span></a>
+      <a href="#map-panel" data-nav-target="map-panel"><span class="nav-icon nav-icon-map" aria-hidden="true"></span><span>Map</span></a>
+      <a href="#research-results" data-nav-target="research-results"><span class="nav-icon nav-icon-pulse" aria-hidden="true"></span><span>Results</span></a>
+    </nav>
+  </body>
+</html>
