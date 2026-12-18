@@ -99,21 +99,40 @@ expanded to its individual IP addresses. The validator's internal range
 ordering check resets naturally by tracking the previous range separately for
 IPv4 and IPv6.
 
-## Provenance and license
+## Dataset provenance and license
 
-The manifest records the file's observed size and SHA-256, with status fields
-for information that is inferred or still needs confirmation. The checksum is
-computed by reading binary chunks; it does not require loading the dataset
-into memory.
+The manifest records the local file size and SHA-256 and keeps inferred or
+unconfirmed claims distinct. The local CSV was supplied to the student by
+their professor/teacher (`SUPPLIED_BY_TEACHER`). This confirms the immediate
+handoff, not the teacher's original download history. DB-IP is identified as
+the original publisher from the dataset information; whether DB-IP supplied
+this exact file and the exact original download history remain unverified.
+The `2026-10` release identifier is inferred from the filename and is not
+independently confirmed. The SHA-256 is verified against the recorded
+baseline; this byte-integrity check does not authenticate the publisher or
+release.
 
 The official [DB-IP IP to City Lite page](https://db-ip.com/db/download/ip-to-city-lite)
 describes the Lite dataset as monthly and licensed under CC BY 4.0 with
 attribution. It requires a DB-IP attribution/link in a web application that
-displays or uses results. This does **not** by itself prove the provenance or
-license status of the local copy. Confirm the download origin and retain the
-vendor release/attribution notice before distributing source data or
-derived outputs. Free download is not an assumption of unrestricted
-redistribution.
+displays or uses results. This does **not** by itself prove that the
+teacher-supplied local file came from DB-IP or establish its license coverage.
+Confirm the original download history and retain vendor release/attribution
+evidence before distributing source data or derived outputs. Free download is
+not an assumption of unrestricted redistribution.
+
+The dashboard implements the visible **IP Geolocation by DB-IP** attribution
+link to [https://db-ip.com](https://db-ip.com), including responsive desktop
+and mobile styling. This implementation addresses the dashboard display
+requirement; it does not verify the teacher's original download history or
+settle all license and redistribution obligations.
+
+The CSV's latitude and longitude values are approximate geographic
+associations. They do not verify a physical location of an IP address, device,
+subscriber, or individual.
+
+For the detailed status distinction and evidence needed to verify the local
+artifact, see [DB-IP attribution and provenance](db-ip-attribution-and-provenance.md).
 
 ## Known limitations
 

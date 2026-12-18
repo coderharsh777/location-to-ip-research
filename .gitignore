@@ -1,2 +1,7 @@
 /data/dbip-city-lite-2026-10.csv
 /.venv-web/
+/data/*.sqlite3
+/data/*.sqlite3.tmp
+/data/*.sqlite3.build.lock
+
+data/country_wise/US.csv

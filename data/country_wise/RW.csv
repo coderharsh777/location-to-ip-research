@@ -1,0 +1,440 @@
+41.74.160.0,41.74.163.255,AF,RW,Kigali,Kigali (Remera),-1.95912,30.108
+41.74.164.0,41.74.165.255,AF,RW,Kigali,Kigali (Remera),-1.95986,30.1095
+41.74.166.0,41.74.166.255,AF,RW,Kigali,Kigali (Kanombe),-1.96101,30.1209
+41.74.167.0,41.74.167.255,AF,RW,Kigali,Kigali (Remera),-1.95915,30.1079
+41.74.168.0,41.74.173.255,AF,RW,Kigali,Kigali (Remera),-1.95912,30.108
+41.74.174.0,41.74.174.255,AF,RW,Kigali,Kigali (Remera),-1.95915,30.1079
+41.74.175.0,41.74.175.255,AF,RW,Kigali,Kigali (Remera),-1.95912,30.108
+41.138.80.0,41.138.83.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+41.138.84.0,41.138.84.255,AF,RW,Eastern Province,Nyamata,-2.20419,30.1449
+41.138.85.0,41.138.87.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+41.173.9.0,41.173.9.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.173.24.0,41.173.25.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.173.27.0,41.173.30.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.173.31.0,41.173.31.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.0.0,41.186.1.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.2.0,41.186.4.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.5.0,41.186.5.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.6.0,41.186.14.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.15.0,41.186.15.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.16.0,41.186.24.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.25.0,41.186.25.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.26.0,41.186.31.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.32.0,41.186.32.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.33.0,41.186.34.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.35.0,41.186.35.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.36.0,41.186.41.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.42.0,41.186.42.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.43.0,41.186.45.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.46.0,41.186.46.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.47.0,41.186.47.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.48.0,41.186.48.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+41.186.49.0,41.186.49.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.50.0,41.186.53.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.54.0,41.186.54.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.55.0,41.186.55.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.56.0,41.186.56.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.57.0,41.186.58.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.59.0,41.186.59.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.60.0,41.186.60.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.61.0,41.186.77.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.78.0,41.186.78.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.79.0,41.186.84.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.85.0,41.186.85.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.186.86.0,41.186.115.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.116.0,41.186.116.255,AF,RW,Eastern Province,Nyamata,-2.20419,30.1449
+41.186.117.0,41.186.131.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.132.0,41.186.133.74,AF,RW,Kigali,Ndera,-1.9495,30.1697
+41.186.133.75,41.186.133.218,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.133.219,41.186.134.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+41.186.135.0,41.186.136.5,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.136.6,41.186.136.135,AF,RW,Eastern Province,Nyamata,-2.20419,30.1449
+41.186.136.136,41.186.138.25,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.138.26,41.186.138.211,AF,RW,Western Province,Kora,-1.6101,29.445
+41.186.138.212,41.186.139.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.140.0,41.186.141.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.142.0,41.186.142.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+41.186.143.0,41.186.166.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.167.0,41.186.167.255,AF,RW,Northern Province,Ruhengeri,-1.49984,29.635
+41.186.168.0,41.186.168.255,AF,RW,Northern Province,Shyorongi,-1.85439,29.9624
+41.186.169.0,41.186.174.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.175.0,41.186.175.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.176.0,41.186.177.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.178.0,41.186.178.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.179.0,41.186.200.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.186.201.0,41.186.201.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.186.202.0,41.186.255.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+41.197.0.0,41.197.30.255,AF,RW,Kigali,Kigali (Kanombe),-1.96101,30.1209
+41.197.31.0,41.197.31.255,AF,RW,Kigali,Kigali (Kimironko),-1.93624,30.1301
+41.197.32.0,41.197.46.255,AF,RW,Kigali,Kigali (Kanombe),-1.96101,30.1209
+41.197.48.0,41.197.255.255,AF,RW,Kigali,Kigali (Kanombe),-1.96101,30.1209
+41.215.248.0,41.215.250.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.215.251.0,41.215.251.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+41.216.96.0,41.216.96.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+41.216.97.0,41.216.97.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.98.0,41.216.98.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+41.216.99.0,41.216.100.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.101.0,41.216.101.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.102.0,41.216.104.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.105.0,41.216.105.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.106.0,41.216.106.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.107.0,41.216.108.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.109.0,41.216.109.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.110.0,41.216.110.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.111.0,41.216.113.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.114.0,41.216.115.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.116.0,41.216.116.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.117.0,41.216.117.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.118.0,41.216.118.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.119.0,41.216.119.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.120.0,41.216.121.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.216.122.0,41.216.122.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.216.123.0,41.216.123.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.222.244.0,41.222.245.255,AF,RW,Kigali,Kigali (Gikondo),-1.96023,30.0745
+41.222.246.0,41.222.247.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.223.224.0,41.223.227.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+41.242.140.0,41.242.140.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+41.242.141.0,41.242.143.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+57.82.126.0,57.82.127.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+66.178.97.0,66.178.97.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+84.254.174.0,84.254.174.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.22.128.0,102.22.139.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.22.140.0,102.22.141.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+102.22.142.0,102.22.143.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.144.0,102.22.159.255,AF,RW,Kigali,Kigali,-1.95528,30.0967
+102.22.160.0,102.22.160.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.22.161.0,102.22.161.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+102.22.162.0,102.22.163.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.164.0,102.22.164.255,AF,RW,Western Province,Gisenyi,-1.70278,29.2564
+102.22.165.0,102.22.167.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.22.168.0,102.22.168.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.169.0,102.22.169.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.22.170.0,102.22.170.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.171.0,102.22.173.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.22.174.0,102.22.174.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.175.0,102.22.176.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.22.177.0,102.22.177.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.178.0,102.22.178.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.22.179.0,102.22.179.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.180.0,102.22.183.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.22.184.0,102.22.184.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+102.22.185.0,102.22.191.255,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+102.129.217.0,102.129.217.255,AF,RW,Southern Province,Butare,-2.60052,29.7419
+102.129.218.0,102.129.218.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.130.32.0,102.130.39.255,AF,RW,Kigali,Kigali,-1.95854,30.0843
+102.202.79.0,102.202.79.255,AF,RW,Kigali,Kigali (Inyarurembo),-1.94463,30.0574
+102.202.96.0,102.202.96.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+102.202.99.0,102.202.99.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.202.188.0,102.202.188.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.202.208.0,102.202.208.255,AF,RW,Kigali,Kigali (Amahoro),-1.95933,30.1099
+102.202.209.0,102.202.211.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.207.48.0,102.207.48.255,AF,RW,Kigali,Kigali (Kabagari),-1.93623,30.0843
+102.207.141.0,102.207.141.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.209.168.0,102.209.169.255,AF,RW,Kigali,Kigali (Ishema),-1.94697,30.061
+102.209.170.0,102.209.171.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.211.72.0,102.211.75.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.213.212.0,102.213.213.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.214.220.0,102.214.221.255,AF,RW,Kigali,Kigali (Ishema),-1.94673,30.0603
+102.215.8.0,102.215.11.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+102.218.176.0,102.218.179.255,AF,RW,Kigali,Kigali (Nyarugenge),-1.94879,30.0637
+102.219.173.0,102.219.173.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+105.21.96.0,105.21.127.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+105.28.0.0,105.28.15.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+105.178.0.0,105.178.31.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.178.32.0,105.178.32.255,AF,RW,Southern Province,Butare,-2.59667,29.7394
+105.178.33.0,105.178.45.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.178.46.0,105.178.46.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+105.178.47.0,105.178.103.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.178.104.0,105.178.104.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+105.178.105.0,105.178.105.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+105.178.106.0,105.178.118.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.178.119.0,105.178.119.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+105.178.120.0,105.178.127.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.179.0.0,105.179.3.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.179.4.0,105.179.4.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+105.179.5.0,105.179.9.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.179.10.0,105.179.10.255,AF,RW,Western Province,Cyangugu,-2.4846,28.9075
+105.179.11.0,105.179.11.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+105.179.12.0,105.179.12.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+105.179.13.0,105.179.13.255,AF,RW,Eastern Province,Nyamata,-2.20419,30.1449
+105.179.14.0,105.179.31.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94779,30.1037
+129.222.148.0,129.222.149.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+154.30.24.0,154.30.24.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+154.68.64.0,154.68.69.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+154.68.70.0,154.68.70.255,AF,RW,Western Province,Kora,-1.6101,29.445
+154.68.71.0,154.68.72.127,AF,RW,Kigali,Kigali,-1.94407,30.0619
+154.68.72.128,154.68.72.255,AF,RW,Eastern Province,Nyamata,-2.20419,30.1449
+154.68.73.0,154.68.127.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+154.120.202.0,154.120.203.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+156.38.8.0,156.38.8.255,AF,RW,Kigali,Kigali (Kimisagara),-1.95381,30.0449
+156.38.9.0,156.38.9.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+156.38.10.0,156.38.10.255,AF,RW,Kigali,Kigali (Kimisagara),-1.95381,30.0449
+156.38.11.0,156.38.13.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+156.38.14.0,156.38.15.255,AF,RW,Kigali,Kigali (Kimisagara),-1.95381,30.0449
+164.137.141.0,164.137.141.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+164.137.249.0,164.137.249.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+170.203.194.0,170.203.195.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+172.69.254.0,172.69.254.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+193.9.37.0,193.9.37.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.12.128.0,196.12.128.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.12.129.0,196.12.129.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+196.12.131.0,196.12.132.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.12.135.0,196.12.135.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+196.12.137.0,196.12.138.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.12.139.0,196.12.139.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+196.12.140.0,196.12.146.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.12.147.0,196.12.147.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+196.12.148.0,196.12.155.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.12.156.0,196.12.156.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+196.12.157.0,196.12.158.63,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.12.159.0,196.12.159.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.44.240.0,196.44.240.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+196.44.241.0,196.44.242.43,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.44.242.44,196.44.242.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+196.44.243.0,196.44.244.63,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.44.244.64,196.44.244.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+196.44.245.0,196.44.246.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.44.247.0,196.44.247.207,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+196.44.247.208,196.44.249.71,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.44.249.72,196.44.250.47,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+196.44.250.48,196.44.251.75,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.44.251.76,196.44.251.251,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+196.44.251.252,196.44.253.43,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.44.253.44,196.44.255.255,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+196.48.164.0,196.48.164.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.49.7.0,196.49.7.255,AF,RW,Kigali,Kigali (Kabagari),-1.93623,30.0843
+196.56.164.0,196.56.164.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.57.164.0,196.57.164.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.58.164.0,196.58.164.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.197.164.0,196.197.164.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.198.164.0,196.198.164.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.199.164.0,196.199.164.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.216.81.0,196.216.81.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+196.223.12.0,196.223.12.255,AF,RW,Kigali,Kigali (Kabagari),-1.93623,30.0843
+196.223.240.0,196.223.244.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+197.157.128.0,197.157.134.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+197.157.135.0,197.157.135.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+197.157.136.0,197.157.142.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+197.157.143.0,197.157.143.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+197.157.144.0,197.157.144.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+197.157.145.0,197.157.145.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+197.157.146.0,197.157.154.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+197.157.155.0,197.157.155.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+197.157.156.0,197.157.164.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+197.157.165.0,197.157.165.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+197.157.166.0,197.157.183.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+197.157.184.0,197.157.185.7,AF,RW,Kigali,Ndera,-1.9495,30.1697
+197.157.185.8,197.157.185.231,AF,RW,Eastern Province,Kibungo,-2.1597,30.5427
+197.157.185.232,197.157.187.29,AF,RW,Kigali,Ndera,-1.9495,30.1697
+197.157.187.30,197.157.187.255,AF,RW,Eastern Province,Gahini,-1.8406,30.4816
+197.157.188.0,197.157.191.255,AF,RW,Kigali,Kigali,-1.95154,30.1098
+197.157.212.0,197.157.215.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+197.234.244.0,197.234.247.255,AF,RW,Kigali,Kigali (Umuganda),-1.97119,30.0592
+197.243.0.0,197.243.11.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+197.243.12.0,197.243.12.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+197.243.13.0,197.243.15.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+197.243.16.0,197.243.19.255,AF,RW,Kigali,Kigali (Rebero),-1.95915,30.108
+197.243.20.0,197.243.35.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+197.243.36.0,197.243.36.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+197.243.37.0,197.243.37.255,AF,RW,Kigali,Ndera,-1.9495,30.1697
+197.243.38.0,197.243.41.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+197.243.42.0,197.243.42.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+197.243.43.0,197.243.47.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+197.243.48.0,197.243.103.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+197.243.104.0,197.243.104.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+197.243.105.0,197.243.110.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+197.243.111.0,197.243.111.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+197.243.112.0,197.243.112.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+197.243.113.0,197.243.113.255,AF,RW,Kigali,Kigali,-1.94995,30.0588
+197.243.114.0,197.243.127.255,AF,RW,Kigali,Kigali,-1.93933,30.081
+207.45.181.40,207.45.181.47,AF,RW,Kigali,Kigali,-1.97058,30.1044
+212.32.89.0,212.32.89.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+212.96.28.0,212.96.28.255,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:470:6888::,2001:470:6888:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:470:f9ad::,2001:470:f9ad:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43f8:150::,2001:43f8:151:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kabagari),-1.93623,30.0843
+2001:43f8:d80::,2001:43f8:d80:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43f8:11e0::,2001:43f8:11e0:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43fc:7000::,2001:43fc:7000:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43fc:9000::,2001:43fc:9000:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43fd:8000::,2001:43fd:8000:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43fe:800::,2001:43fe:800:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43ff:8800::,2001:43ff:8800:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:43ff:a800::,2001:43ff:a800:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Inyarurembo),-1.94463,30.0574
+2001:43ff:c000::,2001:43ff:c000:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2001:4b28:1f00::,2001:4b28:1fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2400:cb00:204::,2400:cb00:204:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2401:b60:1bc0::,2401:b60:1bcf:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2600:70ff:e80f::,2600:70ff:e80f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2602:814:fefc::,2602:814:feff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2602:f805:517::,2602:f805:517:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2605:59c0:3700::,2605:59c0:37ff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2606:54c0:5110::,2606:54c0:5117:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2620:171:5c::,2620:171:5c:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a01:528:1f00::,2a01:528:1fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5740:164::,2a02:5740:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5741:164::,2a02:5741:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5742:164::,2a02:5742:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5743:164::,2a02:5743:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5744:164::,2a02:5744:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5745:164::,2a02:5745:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5746:164::,2a02:5746:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a02:5747:164::,2a02:5747:164:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a04:1d42:1f00::,2a04:1d42:1fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a04:1d45:1f00::,2a04:1d45:1fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a04:4e41:1ee::,2a04:4e41:1ee:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a04:4e41:12cc::,2a04:4e41:12cc:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a04:4e41:1325::,2a04:4e41:1325:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a04:4e41:161b::,2a04:4e41:161b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a04:4e41:741b::,2a04:4e41:741b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a05:b0c2:1240::,2a05:b0c2:127f:ffff:ffff:ffff:ffff:ffff,AF,RW,Southern Province,Giko,-1.93647,29.8061
+2a05:b0c7::,2a05:b0c7:e:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.95672,30.0636
+2a05:b0c7:10::,2a05:b0c7:100:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.95672,30.0636
+2a05:b0c7:102::,2a05:b0c7:102:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.95672,30.0636
+2a05:b0c7:104::,2a05:b0c7:1ff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.95672,30.0636
+2a05:b0c7:1200::,2a05:b0c7:15ff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.95672,30.0636
+2a05:b0c7:8000::,2a05:b0c7:9fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.95672,30.0636
+2a05:b0c7:b400::,2a05:b0c7:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.95672,30.0636
+2a07:d887:be00::,2a07:d887:beff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:4c0:c700::,2a09:4c0:c7ff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac1:6200::,2a09:bac1:6200:0:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac1:6220::,2a09:bac1:6220:0:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac1:6240::,2a09:bac1:6240:0:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac1:6260::,2a09:bac1:6260:0:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac2:5110::,2a09:bac2:5117:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac3:5110::,2a09:bac3:5117:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac4:5f0::,2a09:bac4:5f7:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac4:15f0::,2a09:bac4:15f7:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac5:5200::,2a09:bac5:5207:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a09:bac6:5200::,2a09:bac6:5207:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a0a:6044:77c0::,2a0a:6044:77c0:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a0c:9a46:3c0::,2a0c:9a46:3c0:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a0d:2681:4a00::,2a0d:2681:4aff:ffff:ffff:ffff:ffff:ffff,AF,RW,Southern Province,Giko,-1.93647,29.8061
+2a0d:2684:c0::,2a0d:2684:c0:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a0e:97c0:4bc1::,2a0e:97c0:4bc1:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a0e:97c1:8a27::,2a0e:97c1:8a27:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a0f:6280:cecd::,2a0f:6280:cecd:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a0f:9403:bc0::,2a0f:9403:bcf:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a10:500:3000::,2a10:500:30ff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a10:fa81:18bf::,2a10:fa81:18bf:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a11:f143::,2a11:f143:fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a12:f381:1f00::,2a12:f381:1fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a12:f382:1f00::,2a12:f382:1fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a13:241:4700::,2a13:241:47ff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a13:a5c3:d18c::,2a13:a5c3:d18f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a14:2d45:be00::,2a14:2d45:beff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a14:67c2:8e7::,2a14:67c2:8e7:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2a14:7580:cfbf::,2a14:7580:cfbf:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0e:7c00::,2c0e:7cff:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:580::,2c0f:580:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:9a0::,2c0f:9a0:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:3880::,2c0f:3880:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:56c0::,2c0f:56c0:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kacyiru),-1.93623,30.0843
+2c0f:6100::,2c0f:6100:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.9297,30.0802
+2c0f:6700::,2c0f:6700:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:eb00:f00::,2c0f:eb00:fff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:eb68::,2c0f:eb68:204:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:205::,2c0f:eb68:205:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:206::,2c0f:eb68:209:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:20a::,2c0f:eb68:20a:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:20b::,2c0f:eb68:210:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:211::,2c0f:eb68:211:ffff:ffff:ffff:ffff:ffff,AF,RW,Western Province,Gisenyi,-1.70278,29.2564
+2c0f:eb68:212::,2c0f:eb68:212:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:213::,2c0f:eb68:600:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:601::,2c0f:eb68:601:ffff:ffff:ffff:ffff:ffff,AF,RW,Western Province,Gisenyi,-1.70278,29.2564
+2c0f:eb68:602::,2c0f:eb68:602:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:603::,2c0f:eb68:604:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:605::,2c0f:eb68:605:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:606::,2c0f:eb68:608:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:609::,2c0f:eb68:609:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:60a::,2c0f:eb68:60b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:60c::,2c0f:eb68:60c:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:60d::,2c0f:eb68:60e:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:60f::,2c0f:eb68:60f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:610::,2c0f:eb68:611:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:612::,2c0f:eb68:612:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:613::,2c0f:eb68:61b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:61c::,2c0f:eb68:61c:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:61d::,2c0f:eb68:61e:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:61f::,2c0f:eb68:61f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:620::,2c0f:eb68:627:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:628::,2c0f:eb68:628:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:629::,2c0f:eb68:62f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:630::,2c0f:eb68:630:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:631::,2c0f:eb68:63a:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:63b::,2c0f:eb68:63b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:63c::,2c0f:eb68:63e:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:63f::,2c0f:eb68:63f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:640::,2c0f:eb68:647:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:648::,2c0f:eb68:648:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:649::,2c0f:eb68:64f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:650::,2c0f:eb68:650:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:651::,2c0f:eb68:654:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:655::,2c0f:eb68:655:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:656::,2c0f:eb68:659:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:65a::,2c0f:eb68:65a:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:65b::,2c0f:eb68:65f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:660::,2c0f:eb68:660:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:661::,2c0f:eb68:665:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:666::,2c0f:eb68:666:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:667::,2c0f:eb68:67a:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:67b::,2c0f:eb68:67b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:67c::,2c0f:eb68:681:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:682::,2c0f:eb68:682:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:683::,2c0f:eb68:68f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:690::,2c0f:eb68:690:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:691::,2c0f:eb68:699:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:69a::,2c0f:eb68:69a:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:69b::,2c0f:eb68:69b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:69c::,2c0f:eb68:69c:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:69d::,2c0f:eb68:6a5:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:6a6::,2c0f:eb68:6a6:ffff:ffff:ffff:ffff:ffff,AF,RW,Western Province,Gisenyi,-1.70278,29.2564
+2c0f:eb68:6a7::,2c0f:eb68:6a7:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:6a8::,2c0f:eb68:6a8:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:6a9::,2c0f:eb68:6b6:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:6b7::,2c0f:eb68:6b7:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:eb68:6b8::,2c0f:eb68:6f4:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:6f5::,2c0f:eb68:6f5:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:6f6::,2c0f:eb68:6f9:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:eb68:6fa::,2c0f:eb68:6fa:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:eb68:6fb::,2c0f:eb68:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kimihurura),-1.95521,30.0968
+2c0f:f628::,2c0f:f628:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:f860::,2c0f:f860:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Kamahwa),-1.94069,30.1034
+2c0f:fe30::,2c0f:fe30:1644:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:1645::,2c0f:fe30:1645:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:1646::,2c0f:fe30:2093:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:2094::,2c0f:fe30:2094:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:2095::,2c0f:fe30:2695:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:2696::,2c0f:fe30:2696:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:2697::,2c0f:fe30:2cce:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:2ccf::,2c0f:fe30:2ccf:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:2cd0::,2c0f:fe30:2e4c:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:2e4d::,2c0f:fe30:2e4d:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:2e4e::,2c0f:fe30:2ee7:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:2ee8::,2c0f:fe30:2ee8:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:2ee9::,2c0f:fe30:3402:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:3403::,2c0f:fe30:3403:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:3404::,2c0f:fe30:4513:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:4514::,2c0f:fe30:4514:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:4515::,2c0f:fe30:49c8:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:49c9::,2c0f:fe30:49c9:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:49ca::,2c0f:fe30:4e16:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:4e17::,2c0f:fe30:4e17:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:fe30:4e18::,2c0f:fe30:4edb:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:4edc::,2c0f:fe30:4edc:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:4edd::,2c0f:fe30:631b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:631c::,2c0f:fe30:631c:ffff:ffff:ffff:ffff:ffff,AF,RW,Western Province,Cyangugu,-2.4846,28.9075
+2c0f:fe30:631d::,2c0f:fe30:664a:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:664b::,2c0f:fe30:664b:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:664c::,2c0f:fe30:6804:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:6805::,2c0f:fe30:6805:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:6806::,2c0f:fe30:6839:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:683a::,2c0f:fe30:683a:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Ndera,-1.9495,30.1697
+2c0f:fe30:683b::,2c0f:fe30:6c3c:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:6c3d::,2c0f:fe30:6c3d:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:6c3e::,2c0f:fe30:731e:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe30:731f::,2c0f:fe30:731f:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94995,30.0588
+2c0f:fe30:7320::,2c0f:fe30:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:fe60::,2c0f:fe60:ffff:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali (Remera),-1.95915,30.1079
+2c0f:feb0:5::,2c0f:feb0:5:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619
+2c0f:feb0:19::,2c0f:feb0:19:ffff:ffff:ffff:ffff:ffff,AF,RW,Kigali,Kigali,-1.94407,30.0619

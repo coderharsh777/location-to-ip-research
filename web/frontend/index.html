@@ -2,319 +2,444 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080d18">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#05080f">
     <meta name="description" content="Local geographic IP prefix research dashboard">
-    <title>Location-to-IP Research System</title>
-    <link rel="stylesheet" href="/static/styles.css">
+    <title>GEO/INTEL · Location-to-IP Research</title>
     <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/static/styles.css">
     <script src="/static/vendor/leaflet/leaflet.js" defer></script>
     <script src="/static/csv-export.js" defer></script>
+    <script src="/static/candidate-management.js" defer></script>
     <script src="/static/map-view.js" defer></script>
     <script src="/static/app.js" defer></script>
   </head>
   <body>
-    <aside class="sidebar" id="primary-sidebar" aria-label="Primary navigation">
-      <a class="sidebar-brand" href="#dashboard" aria-label="Location-to-IP Research dashboard">
-        <span class="brand-symbol" aria-hidden="true"><span>L</span><i>2</i></span>
-        <span class="brand-copy">
-          <strong>Location-to-IP</strong>
-          <small>RESEARCH SYSTEM</small>
-        </span>
+    <div
+      id="discovery-map"
+      role="region"
+      aria-label="Interactive geographic map of candidate associations"
+      tabindex="0"
+    ></div>
+
+    <header class="topbar" aria-label="GEO/INTEL map controls">
+      <a class="brand" href="/" aria-label="GEO/INTEL home">
+        <span class="brand-mark" aria-hidden="true">G/I</span>
+        <span class="brand-name">GEO<span>/</span>INTEL</span>
       </a>
-      <p class="nav-caption">WORKSPACE</p>
-      <nav class="sidebar-nav">
-        <a class="nav-link is-active" href="#dashboard" data-nav-target="dashboard" aria-current="page">
-          <span class="nav-icon nav-icon-grid" aria-hidden="true"></span>Dashboard
-        </a>
-        <a class="nav-link" href="#geographic-discovery" data-nav-target="geographic-discovery">
-          <span class="nav-icon nav-icon-pin" aria-hidden="true"></span>Geographic Discovery
-        </a>
-        <a class="nav-link" href="#research-results" data-nav-target="research-results">
-          <span class="nav-icon nav-icon-pulse" aria-hidden="true"></span>Research Results
-        </a>
-        <a class="nav-link" href="#dataset-information" data-nav-target="dataset-information">
-          <span class="nav-icon nav-icon-database" aria-hidden="true"></span>Dataset Information
-        </a>
-        <a class="nav-link" href="#methodology" data-nav-target="methodology">
-          <span class="nav-icon nav-icon-info" aria-hidden="true"></span>About / Methodology
-        </a>
-      </nav>
-      <div class="sidebar-footer">
-        <span class="local-indicator" aria-hidden="true"></span>
-        <span><strong>LOCAL ENVIRONMENT</strong><small>No candidate IP connections</small></span>
+      <div class="mode-selector" id="mode-selector" role="tablist" aria-label="Map mode">
+        <button type="button" id="mode-search" data-mode="search" role="tab" aria-selected="false">SEARCH</button>
+        <button type="button" id="mode-worldwide" data-mode="worldwide" role="tab" aria-selected="true">WORLDWIDE</button>
+      </div>
+      <div class="topbar-metrics" aria-label="Candidate counts">
+        <div class="metric metric-total">
+          <span>Total</span>
+          <strong id="top-candidate-total">0</strong>
+        </div>
+        <div class="metric metric-ipv4">
+          <span>IPv4</span>
+          <strong id="top-candidate-ipv4">0</strong>
+        </div>
+        <div class="metric metric-ipv6">
+          <span>IPv6</span>
+          <strong id="top-candidate-ipv6">0</strong>
+        </div>
+      </div>
+      <div class="topbar-state" id="search-state" data-state="ready" role="status" aria-live="polite" aria-label="Search state: ready">
+        <span class="state-light" aria-hidden="true"></span>
+        <span id="search-state-text" aria-hidden="true">READY</span>
+        <span id="search-state-short" aria-hidden="true">RDY</span>
+      </div>
+      <button class="dataset-chip" id="dataset-status" data-state="pending" type="button" aria-controls="candidate-details-panel" title="Open dataset provenance details">
+        <span class="dataset-label">DATASET</span>
+        <strong id="dataset-status-text">Awaiting search</strong>
+      </button>
+      <div class="satellite-note" id="satellite-note" aria-label="Satellite imagery unavailable · no provider configured"></div>
+      <button class="topbar-button export-button" id="export-csv" type="button" aria-label="Export CSV" disabled>Export CSV</button>
+      <button
+        class="topbar-button candidate-manager-toggle"
+        id="candidate-management-toggle"
+        type="button"
+        aria-controls="candidate-management-panel"
+        aria-expanded="false"
+        aria-label="Manage candidate ranges"
+        disabled
+      >Ranges</button>
+      <button class="topbar-button search-toggle" id="search-toggle" type="button" aria-controls="geographic-discovery" aria-expanded="false">
+        <span aria-hidden="true">⌖</span>
+        <span>Search</span>
+      </button>
+    </header>
+
+    <aside class="map-filter-panel" id="worldwide-filter-panel" aria-label="Worldwide map filters">
+      <div class="filter-row">
+        <div class="family-filter" role="group" aria-label="Filter worldwide address family">
+          <button type="button" data-world-family="all" aria-pressed="true">All</button>
+          <button type="button" data-world-family="ipv4" aria-pressed="false">IPv4</button>
+          <button type="button" data-world-family="ipv6" aria-pressed="false">IPv6</button>
+        </div>
+        <label class="country-filter" for="worldwide-country-filter">
+          <span class="sr-only">Filter worldwide map by country</span>
+          <select id="worldwide-country-filter">
+            <option value="" selected>All countries</option>
+            <option value="PK">PK</option>
+          </select>
+        </label>
       </div>
     </aside>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <button class="nav-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="primary-sidebar" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <div class="header-title">
-          <p class="eyebrow">LOCATION-TO-IP RESEARCH SYSTEM</p>
-          <h1>Geospatial intelligence workspace</h1>
-        </div>
-        <div class="header-state">
-          <div class="header-status-block">
-            <span class="status-label">LOCAL API</span>
-            <div class="api-state" id="api-status" data-state="checking" role="status" aria-live="polite">
-              <span class="state-dot" aria-hidden="true"></span>
-              <span id="api-status-text">Checking local API</span>
-            </div>
-          </div>
-          <div class="header-status-block dataset-status" id="dataset-status" data-state="pending" role="status" aria-live="polite">
-            <span class="status-label">DATASET / PROVENANCE</span>
-            <strong id="dataset-status-text">Awaiting search</strong>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main class="page-shell" id="dashboard">
-      <section class="intro-row" aria-labelledby="page-title">
+    <section class="search-panel" id="geographic-discovery" aria-labelledby="search-title" hidden>
+      <div class="panel-heading">
         <div>
-          <p class="eyebrow page-kicker"><span class="live-pulse" aria-hidden="true"></span>GEOGRAPHIC DISCOVERY <span class="kicker-divider">/</span> LOCAL DATA</p>
-          <h2 id="page-title">Explore geographic IP associations</h2>
-          <p class="intro-copy">
-            Search the configured DB-IP dataset for ranges associated with a coordinate and radius.
-            Results are research associations, not verified device locations.
-          </p>
+          <p class="eyebrow">GEOGRAPHIC DISCOVERY</p>
+          <h1 id="search-title">Search coordinates</h1>
         </div>
-        <div class="privacy-note">
-          <span class="privacy-icon" aria-hidden="true">⌁</span>
-          <span><strong>Private by design</strong><small>Runs locally. No candidate IPs are contacted.</small></span>
-        </div>
-      </section>
-
-      <section class="search-panel panel" id="geographic-discovery" aria-labelledby="search-title">
-        <div class="search-panel-top">
-          <div class="panel-heading">
-            <span class="section-index">01</span>
-            <div>
-              <p class="eyebrow">SEARCH PARAMETERS</p>
-              <h2 id="search-title">Define a search area</h2>
-            </div>
-          </div>
-          <p class="panel-description">Enter a coordinate and radius. IPv4 and IPv6 records are evaluated together.</p>
-        </div>
-        <form id="discovery-form" novalidate>
-          <div class="search-fields">
-            <div class="field-group">
-              <label for="latitude">Latitude <span class="coordinate-hint">−90 to 90</span></label>
-              <input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" inputmode="decimal" placeholder="e.g. 24.8607" required>
-            </div>
-            <div class="field-group">
-              <label for="longitude">Longitude <span class="coordinate-hint">−180 to 180</span></label>
-              <input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" inputmode="decimal" placeholder="e.g. 67.0011" required>
-            </div>
-            <div class="field-group">
-              <label for="radius-km">Search radius <span class="coordinate-hint">up to 500 km</span></label>
-              <div class="input-with-unit">
-                <input id="radius-km" name="radius_km" type="number" step="any" min="0" max="500" inputmode="decimal" placeholder="e.g. 5" required>
-                <span>km</span>
-              </div>
-            </div>
-            <div class="form-actions">
-              <button class="button button-primary" id="search-button" type="submit">
-                <span class="button-spinner" id="search-spinner" aria-hidden="true" hidden></span>
-                <span id="search-button-label">Start discovery</span>
-                <span class="button-arrow" aria-hidden="true">→</span>
-              </button>
-              <button class="button button-quiet" id="clear-result" type="button">Reset search</button>
-            </div>
-          </div>
-          <p class="validation-note">Values are sent as entered. No location or radius is preselected.</p>
-          <div id="request-message" class="request-message" role="alert" hidden></div>
-        </form>
-        <p id="live-status" class="sr-only" aria-live="polite"></p>
-      </section>
-
-      <section class="metric-grid dashboard-metrics" aria-label="Latest search statistics">
-        <article class="metric-card metric-primary">
-          <span class="metric-label">Total candidates</span>
-          <strong class="metric-value" id="summary-total">—</strong>
-          <span class="metric-detail">Matching both address families</span>
-          <span class="metric-accent" aria-hidden="true"></span>
-        </article>
-        <article class="metric-card metric-ipv4">
-          <span class="metric-label">IPv4 candidates</span>
-          <strong class="metric-value" id="summary-ipv4-total">—</strong>
-          <span class="metric-detail" id="summary-ipv4-returned">From the latest result</span>
-          <span class="metric-accent" aria-hidden="true"></span>
-        </article>
-        <article class="metric-card metric-ipv6">
-          <span class="metric-label">IPv6 candidates</span>
-          <strong class="metric-value" id="summary-ipv6-total">—</strong>
-          <span class="metric-detail" id="summary-ipv6-returned">From the latest result</span>
-          <span class="metric-accent" aria-hidden="true"></span>
-        </article>
-        <article class="metric-card metric-duration">
-          <span class="metric-label">Search duration</span>
-          <strong class="metric-value" id="summary-duration">—</strong>
-          <span class="metric-detail">Discovery engine processing time</span>
-          <span class="metric-accent" aria-hidden="true"></span>
-        </article>
-      </section>
-
-      <section class="panel map-panel" id="map-panel" aria-labelledby="map-title">
-        <div class="section-title-row">
-          <div>
-            <p class="eyebrow"><span class="section-index">02</span> / GEOGRAPHIC VIEW</p>
-            <h2 id="map-title">Association map</h2>
-          </div>
-          <span class="candidate-total map-count-pill" id="map-marker-count">No search yet</span>
-        </div>
-        <p class="map-caveat" id="map-description">Map markers represent approximate geographic associations from the DB-IP dataset. They do not establish the physical location of an IP address, network device, subscriber or user.</p>
-        <div class="map-toolbar">
-          <div class="map-legend" aria-label="Map marker legend">
-            <span><i class="map-legend-symbol map-legend-search-centre" aria-hidden="true"></i>Search centre</span>
-            <span><i class="map-legend-symbol map-legend-ipv4" aria-hidden="true"></i>IPv4 association</span>
-            <span><i class="map-legend-symbol map-legend-ipv6" aria-hidden="true"></i>IPv6 association</span>
-            <span><i class="map-legend-symbol map-legend-radius" aria-hidden="true"></i>Search radius</span>
-          </div>
-          <span class="map-grid-key">No basemap · local coordinates only</span>
-        </div>
-        <div class="map-stage">
-          <div
-            id="discovery-map"
-            role="region"
-            aria-label="Interactive map of the search centre and candidate associations"
-            aria-describedby="map-description"
-            tabindex="0"
-          ></div>
-          <p class="map-empty-state" id="map-empty-state" role="note">
-            <span class="empty-map-icon" aria-hidden="true">⌖</span>
-            <strong>Map ready for your search</strong>
-            <span>Run a geographic search to display the supplied centre and valid candidate coordinates.</span>
-          </p>
-        </div>
-        <p class="map-status" id="map-status" role="status" aria-live="polite">Map is ready for a geographic search.</p>
-      </section>
-
-      <div id="results-section" class="results-section" hidden>
-        <section class="panel summary-panel" aria-labelledby="summary-title">
-          <div class="result-heading">
-            <div>
-              <p class="eyebrow">03 / SEARCH SUMMARY</p>
-              <h2 id="summary-title">Discovery overview</h2>
-              <p class="result-identity">Search <code id="current-search-id"></code><span id="current-search-point"></span></p>
-            </div>
-            <div class="result-tools">
-              <span class="result-state"><span class="state-dot" aria-hidden="true"></span> Complete</span>
-              <button class="button button-export" id="export-csv" type="button" disabled>Export CSV</button>
-            </div>
-          </div>
-          <div class="truncation-warning" id="truncation-warning" role="status" hidden>
-            <span aria-hidden="true">!</span>
-            <p><strong>Results are truncated.</strong> The retained candidate arrays are not exhaustive.</p>
-          </div>
-          <p class="export-message" id="export-message" role="status" aria-live="polite" hidden></p>
-          <div class="summary-baseline">
-            <div><span>Returned candidates</span><strong id="summary-returned"></strong></div>
-            <div><span>Search radius</span><strong id="summary-radius"></strong></div>
-            <div><span>Records examined</span><strong id="summary-records"></strong></div>
-            <div><span>Retention status</span><strong id="summary-truncation"></strong></div>
-          </div>
-        </section>
-
-        <section class="panel candidates-panel" id="research-results" aria-labelledby="candidate-title">
-          <div class="section-title-row">
-            <div>
-              <p class="eyebrow">04 / CANDIDATE RANGES</p>
-              <h2 id="candidate-title">Research results</h2>
-            </div>
-            <span class="candidate-total" id="candidate-family-count"></span>
-          </div>
-          <p class="candidate-explainer">Both families were evaluated in one search. Filters only change the visible table; CSV export includes all retained candidates.</p>
-          <div class="family-tabs" role="tablist" aria-label="Filter candidates by address family">
-            <button class="family-tab is-active" id="tab-ipv4" type="button" role="tab" aria-selected="true" aria-controls="candidate-panel" data-family="ipv4">IPv4 <span id="tab-ipv4-count"></span></button>
-            <button class="family-tab" id="tab-ipv6" type="button" role="tab" aria-selected="false" aria-controls="candidate-panel" data-family="ipv6" tabindex="-1">IPv6 <span id="tab-ipv6-count"></span></button>
-          </div>
-          <div id="candidate-panel" role="tabpanel" aria-labelledby="tab-ipv4">
-            <div class="empty-state" id="candidate-empty" hidden>
-              <span aria-hidden="true">∅</span>
-              <strong id="empty-title">No returned candidates</strong>
-              <p id="empty-copy">There are no candidate ranges for this address family in the current result.</p>
-            </div>
-            <div class="table-scroll" id="candidate-table-region" role="region" aria-label="Candidate IP ranges" tabindex="0">
-              <table class="candidate-table">
-                <thead>
-                  <tr>
-                    <th scope="col">IP start</th>
-                    <th scope="col">IP end</th>
-                    <th scope="col">Country</th>
-                    <th scope="col">Region</th>
-                    <th scope="col">City</th>
-                    <th scope="col">Coordinates</th>
-                    <th scope="col">Distance</th>
-                    <th scope="col">Classification</th>
-                  </tr>
-                </thead>
-                <tbody id="candidate-table-body"></tbody>
-              </table>
-            </div>
-            <div class="pagination" id="pagination" hidden>
-              <span id="page-info"></span>
-              <div>
-                <button class="button button-small" id="previous-page" type="button" aria-label="Previous results page">Previous</button>
-                <button class="button button-small" id="next-page" type="button" aria-label="Next results page">Next</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel provenance-panel" id="dataset-information" aria-labelledby="provenance-title">
-          <div class="section-title-row">
-            <div>
-              <p class="eyebrow">05 / DATASET PROVENANCE</p>
-              <h2 id="provenance-title">Source and verification</h2>
-            </div>
-            <span class="provenance-chip" id="provenance-chip"></span>
-          </div>
-          <p class="provenance-caveat">A matching path is not proof of dataset authenticity or geographic accuracy.</p>
-          <dl class="provenance-grid">
-            <div><dt>Dataset</dt><dd id="prov-dataset-name"></dd></div>
-            <div><dt>Release identifier</dt><dd id="prov-release"></dd></div>
-            <div><dt>Manifest / path status</dt><dd id="prov-path-status"></dd></div>
-            <div><dt>Manifest verification status</dt><dd id="prov-release-source"></dd></div>
-            <div><dt>SHA-256</dt><dd class="hash-value" id="prov-sha"></dd></div>
-            <div><dt>Checksum verification</dt><dd id="prov-checksum"></dd></div>
-            <div><dt>License status</dt><dd id="prov-license"></dd></div>
-            <div><dt>Attribution status</dt><dd id="prov-attribution"></dd></div>
-          </dl>
-        </section>
+        <button class="icon-button" id="search-close" type="button" aria-label="Close search panel">×</button>
       </div>
-
-      <section class="limitations-panel" id="methodology" aria-labelledby="limitations-title">
-        <div class="limitations-heading">
-          <span class="warning-icon" aria-hidden="true">!</span>
-          <div>
-            <p class="eyebrow">INTERPRETATION &amp; METHODOLOGY</p>
-            <h2 id="limitations-title">Research limitations</h2>
+      <form id="discovery-form" novalidate>
+        <div class="field-group">
+          <label for="latitude">Latitude <span>−90 to 90</span></label>
+          <input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" inputmode="decimal" placeholder="e.g. 24.8607" required>
+        </div>
+        <div class="field-group">
+          <label for="longitude">Longitude <span>−180 to 180</span></label>
+          <input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" inputmode="decimal" placeholder="e.g. 67.0011" required>
+        </div>
+        <div class="field-group">
+          <label for="radius-km">Search radius <span>up to 500 km</span></label>
+          <div class="radius-input">
+            <input id="radius-km" name="radius_km" type="number" step="any" min="0" max="500" inputmode="decimal" placeholder="e.g. 5" required>
+            <span>km</span>
           </div>
         </div>
-        <p class="methodology-copy">The application compares the search coordinates with approximate geographic associations in the configured DB-IP dataset. It does not verify physical locations, network ownership, or subscriber identity.</p>
-        <ul class="limitations-list">
-          <li>Candidate geographic association is not a verified physical device location.</li>
-          <li>IP allocation or registration does not prove a subscriber's physical location.</li>
-          <li>Dataset coordinates may be inaccurate or approximate.</li>
-          <li>Results may be truncated by the configured candidate limit.</li>
-          <li>This dashboard does not perform IP scanning or probing.</li>
-          <li>No live RDAP, BGP, or SpiderFoot enrichment is currently performed.</li>
-        </ul>
-      </section>
-      <footer class="page-footer">
-        <span>Location-to-IP Research · Local interface</span>
-        <span>Approximate associations only · No network probing</span>
-      </footer>
-    </main>
+        <div class="form-actions">
+          <button class="button button-primary" id="search-button" type="submit">
+            <span class="button-spinner" id="search-spinner" aria-hidden="true" hidden></span>
+            <span id="search-button-label">Start discovery</span>
+          </button>
+          <button class="button button-quiet" id="clear-result" type="button">Reset search</button>
+        </div>
+      </form>
+      <div class="filter-row">
+        <span>Show</span>
+        <div class="family-filter" role="group" aria-label="Filter visible address family">
+          <button type="button" data-family="all" aria-pressed="true">All</button>
+          <button type="button" data-family="ipv4" aria-pressed="false">IPv4</button>
+          <button type="button" data-family="ipv6" aria-pressed="false">IPv6</button>
+        </div>
+        <label class="country-filter" for="country-filter">
+          <span class="sr-only">Filter by country</span>
+          <select id="country-filter">
+            <option value="" selected>All countries</option>
+            <option value="PK">PK</option>
+          </select>
+        </label>
+      </div>
+    </section>
 
-    <nav class="mobile-bottom-nav" aria-label="Quick navigation">
-      <a href="#dashboard" data-nav-target="dashboard" aria-current="page"><span class="nav-icon nav-icon-grid" aria-hidden="true"></span><span>Home</span></a>
-      <a href="#geographic-discovery" data-nav-target="geographic-discovery"><span class="nav-icon nav-icon-pin" aria-hidden="true"></span><span>Search</span></a>
-      <a href="#map-panel" data-nav-target="map-panel"><span class="nav-icon nav-icon-map" aria-hidden="true"></span><span>Map</span></a>
-      <a href="#research-results" data-nav-target="research-results"><span class="nav-icon nav-icon-pulse" aria-hidden="true"></span><span>Results</span></a>
-    </nav>
+    <section
+      class="candidate-management-panel"
+      id="candidate-management-panel"
+      aria-labelledby="candidate-management-title"
+      hidden
+    >
+      <div class="candidate-management-header">
+        <div>
+          <p class="eyebrow">GEOGRAPHIC IP CANDIDATES</p>
+          <h1 id="candidate-management-title">Manage candidate ranges</h1>
+        </div>
+        <button class="icon-button" id="candidate-management-close" type="button" aria-label="Close candidate ranges">×</button>
+      </div>
+      <p class="candidate-management-disclaimer">
+        These are approximate DB-IP geographic associations, not verified device locations.
+        Each row is one returned DB-IP range record (record count 1). Ranges remain intact and
+        are never expanded into addresses. Global routability is not scan authorization. This
+        panel only classifies, selects, and exports; it never starts scans.
+      </p>
+      <div class="candidate-management-filters">
+        <label class="candidate-filter-control" for="candidate-country-filter">
+          <span>Country</span>
+          <select id="candidate-country-filter">
+            <option value="">All countries</option>
+          </select>
+        </label>
+        <div class="candidate-filter-control">
+          <span>Address family</span>
+          <div class="family-filter" role="group" aria-label="Filter candidate address family">
+            <button type="button" data-candidate-family="all" aria-pressed="true">All</button>
+            <button type="button" data-candidate-family="ipv4" aria-pressed="false">IPv4</button>
+            <button type="button" data-candidate-family="ipv6" aria-pressed="false">IPv6</button>
+          </div>
+        </div>
+        <label class="candidate-filter-control" for="candidate-classification-filter">
+          <span>IP classification</span>
+          <select id="candidate-classification-filter">
+            <option value="all">All classifications</option>
+            <option value="global">Global</option>
+            <option value="private">Private</option>
+            <option value="reserved">Reserved</option>
+            <option value="special_purpose">Special-purpose</option>
+            <option value="mixed">Mixed</option>
+            <option value="loopback">Loopback</option>
+            <option value="link_local">Link-local</option>
+            <option value="multicast">Multicast</option>
+            <option value="unspecified">Unspecified</option>
+            <option value="unclassified">Unclassified / unavailable</option>
+          </select>
+        </label>
+      </div>
+      <div class="candidate-management-toolbar">
+        <label class="candidate-select-page" for="candidate-select-page">
+          <input id="candidate-select-page" type="checkbox" disabled>
+          Select visible
+        </label>
+        <span class="candidate-selection-count" id="candidate-selection-count" role="status" aria-live="polite">
+          0 selected ranges · IPv4 0 · IPv6 0
+        </span>
+        <button class="button button-quiet candidate-review-button" id="candidate-review-target" type="button" disabled>
+          Review one exact target
+        </button>
+        <button class="button button-primary candidate-export-button" id="candidate-export-csv" type="button" disabled>
+          Export selected ranges
+        </button>
+      </div>
+      <p class="candidate-export-message" id="candidate-export-message" role="status" aria-live="polite"></p>
+      <p class="candidate-management-status" id="candidate-management-status" role="status" aria-live="polite"></p>
+      <div class="candidate-table-scroll" tabindex="0" aria-label="Scrollable candidate range table">
+        <table class="candidate-table">
+          <thead>
+            <tr>
+              <th scope="col" class="candidate-select-column">Select</th>
+              <th scope="col">Family</th>
+              <th scope="col">Original IP range</th>
+              <th scope="col">Country</th>
+              <th scope="col">Region / city</th>
+              <th scope="col">Coordinates</th>
+              <th scope="col">Distance</th>
+              <th scope="col">Records</th>
+              <th scope="col">IP classification</th>
+            </tr>
+          </thead>
+          <tbody id="candidate-table-body"></tbody>
+        </table>
+      </div>
+      <div class="candidate-pagination">
+        <span id="candidate-page-status">No candidate ranges</span>
+        <div>
+          <button class="button button-quiet" id="candidate-page-previous" type="button" disabled>Previous</button>
+          <button class="button button-quiet" id="candidate-page-next" type="button" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+
+    <aside
+      class="authorized-target-review-panel"
+      id="authorized-target-review-panel"
+      aria-labelledby="authorized-target-review-title"
+      hidden
+    >
+      <div class="candidate-management-header">
+        <div>
+          <p class="eyebrow">MANUAL AUTHORIZED TARGET REVIEW</p>
+          <h1 id="authorized-target-review-title">Review one exact IP</h1>
+        </div>
+        <button class="icon-button" id="authorized-target-review-close" type="button" aria-label="Close authorized target review">×</button>
+      </div>
+      <p class="candidate-management-disclaimer">
+        Enter one IP address manually. CIDRs, hostnames, and automatic range expansion are not
+        accepted. Review checks that the IP is inside the selected DB-IP range and matches the
+        server's exact allowlist; it performs no scan or device request. Authorization is a user
+        attestation, not independent verification.
+      </p>
+      <div id="authorized-target-review-context"></div>
+      <form id="authorized-target-review-form" novalidate>
+        <div class="field-group">
+          <label for="authorized-target-ip">Individual target IP <span>one IPv4 or IPv6 address</span></label>
+          <input id="authorized-target-ip" name="target" type="text" autocomplete="off" spellcheck="false" placeholder="Enter an exact allowlisted IP" required>
+        </div>
+        <div class="field-group">
+          <label for="authorized-target-scope">Authorization scope</label>
+          <input id="authorized-target-scope" name="authorization_scope" type="text" autocomplete="off" placeholder="Describe the approved scope" required>
+        </div>
+        <label class="tool-consent" for="authorized-target-confirmed">
+          <input id="authorized-target-confirmed" name="authorization_confirmed" type="checkbox" required>
+          I confirm I am authorized to assess this exact allowlisted IP.
+        </label>
+        <button class="button button-primary" id="authorized-target-review-submit" type="submit">
+          Review target only
+        </button>
+      </form>
+      <p class="tool-status" id="authorized-target-review-status" data-state="ready" role="status" aria-live="polite">
+        No exact target reviewed. No scan has been started.
+      </p>
+      <div id="authorized-target-review-details"></div>
+      <section class="target-assessment-section" aria-labelledby="target-assessment-title">
+        <h2 class="tool-section-title" id="target-assessment-title">Completed Nmap assessment</h2>
+        <div id="authorized-target-assessment">
+          <p>No assessment has been performed for this target.</p>
+        </div>
+      </section>
+      <div class="authorized-target-review-actions">
+        <button class="button button-quiet" id="authorized-target-return" type="button">
+          Return to candidate ranges
+        </button>
+        <button class="button button-primary" id="authorized-target-open-nmap" type="button" disabled>
+          Open existing Nmap controls
+        </button>
+      </div>
+    </aside>
+
+    <button class="map-reset-control" id="reset-map-view" type="button">Reset view</button>
+    <button
+      class="map-reset-control tools-toggle"
+      id="intelligence-toggle"
+      type="button"
+      aria-controls="intelligence-panel"
+      aria-expanded="false"
+    >Tools</button>
+    <span class="sr-only" id="map-marker-count" aria-live="polite">No search yet</span>
+    <div class="map-empty-state" id="map-empty-state" role="status" hidden></div>
+    <div class="status-toast" id="request-message" role="alert" hidden></div>
+    <div class="status-toast basemap-error" id="map-basemap-error" role="status" hidden></div>
+    <div class="status-toast map-status" id="map-status" role="status" aria-live="polite">
+      Approximate dataset associations · no candidate IP connections
+    </div>
+    <div
+      class="map-visualization-counts"
+      id="map-visualization-counts"
+      role="status"
+      aria-live="polite"
+      aria-label="Map record and spot counts"
+    >DB records Unknown · API returned 0 · filtered 0 · visible spots 0 · clustered records 0</div>
+
+    <aside class="candidate-details-panel" id="candidate-details-panel" aria-labelledby="candidate-details-title" hidden>
+      <div class="candidate-details-header">
+        <div>
+          <p class="eyebrow">CANDIDATE DETAIL</p>
+          <h2 id="candidate-details-title">Candidate association</h2>
+        </div>
+        <button class="icon-button" id="candidate-details-close" type="button" aria-label="Close candidate details">×</button>
+      </div>
+      <div class="candidate-details-content" id="candidate-details-content"></div>
+    </aside>
+
+    <section
+      class="search-panel intelligence-panel"
+      id="intelligence-panel"
+      aria-labelledby="intelligence-title"
+      hidden
+    >
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">AUTHORIZED INTELLIGENCE</p>
+          <h1 id="intelligence-title">Nmap &amp; SpiderFoot</h1>
+        </div>
+        <button class="icon-button" id="intelligence-close" type="button" aria-label="Close tool panel">×</button>
+      </div>
+      <p class="tool-disclaimer">
+        Tool results are observations, not proof of ownership, authorization, or physical location.
+        The scope description and checkbox are user attestations, not independent verification.
+        No DB-IP ranges are scanned.
+      </p>
+      <p class="tool-status" id="nmap-tool-status" data-state="checking" role="status" aria-live="polite">
+        Checking local Nmap configuration.
+      </p>
+      <p class="tool-allowlist" id="nmap-allowlist"></p>
+      <form id="nmap-form" novalidate>
+        <div class="field-group">
+          <label for="nmap-target">Single IP target <span>IPv4 or IPv6</span></label>
+          <input id="nmap-target" name="target" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 192.0.2.10" required>
+        </div>
+        <div class="field-group">
+          <label for="nmap-authorization-scope">Authorization scope</label>
+          <input id="nmap-authorization-scope" name="authorization_scope" type="text" autocomplete="off" placeholder="Describe the approved test scope" required>
+        </div>
+        <label class="tool-consent" for="nmap-authorization-confirmed">
+          <input id="nmap-authorization-confirmed" name="authorization_confirmed" type="checkbox" required>
+          I confirm I am authorized to scan this exact, allowlisted IP.
+        </label>
+        <button class="button button-primary tool-start-button" id="nmap-start" type="submit" disabled>
+          <span class="button-spinner" id="nmap-spinner" aria-hidden="true" hidden></span>
+          <span id="nmap-start-label">Start Nmap scan</span>
+        </button>
+      </form>
+      <p class="tool-status" id="nmap-scan-status" data-state="ready" role="status" aria-live="polite">
+        No scan started.
+      </p>
+      <div class="tool-results" id="nmap-results" aria-live="polite"></div>
+      <section class="camera-identification-panel" aria-labelledby="camera-identification-title">
+        <h2 class="tool-section-title" id="camera-identification-title">Camera Identification</h2>
+        <p class="tool-disclaimer">
+          Potential labels use service metadata from completed authorized Nmap scans only.
+          No authentication, video-stream, snapshot, or additional scan requests are made.
+          DB-IP geographic association is approximate and does not establish physical camera location.
+          Global routability is not scan authorization.
+        </p>
+        <button class="button button-primary tool-start-button" id="camera-export-csv" type="button" disabled>
+          Export camera identification CSV
+        </button>
+        <p class="tool-status" id="camera-export-message" role="status" aria-live="polite"></p>
+        <div class="camera-identification-results" id="camera-identification-results" aria-live="polite">
+          <p>No completed authorized scan result is available.</p>
+        </div>
+      </section>
+      <hr class="tool-divider">
+      <h2 class="tool-section-title">SpiderFoot OSINT investigation</h2>
+      <p class="tool-disclaimer">
+        SpiderFoot's “passive” label is not a safety guarantee. The selected module sends the
+        target to its public data source; results are not verified physical locations. The scope
+        description and checkbox are user attestations, not independent verification.
+      </p>
+      <p class="tool-status" id="spiderfoot-tool-status" data-state="checking" role="status" aria-live="polite">
+        Checking local SpiderFoot configuration.
+      </p>
+      <p class="tool-allowlist" id="spiderfoot-allowlist"></p>
+      <form id="spiderfoot-form" novalidate>
+        <div class="field-group">
+          <label for="spiderfoot-target">Single IP or domain</label>
+          <input id="spiderfoot-target" name="target" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. example.com" required>
+        </div>
+        <fieldset class="module-selection">
+          <legend>Select one reviewed module (none selected automatically)</legend>
+          <label class="tool-consent" for="spiderfoot-ripe">
+            <input id="spiderfoot-ripe" name="modules" type="checkbox" value="sfp_ripe">
+            <span><strong>sfp_ripe — IP only.</strong> Queries RIPEstat network/WHOIS data and may return related registry prefixes; no host probing.</span>
+          </label>
+          <label class="tool-consent" for="spiderfoot-whois">
+            <input id="spiderfoot-whois" name="modules" type="checkbox" value="sfp_whois">
+            <span><strong>sfp_whois — domain only.</strong> Queries the public domain WHOIS service; no host probing.</span>
+          </label>
+        </fieldset>
+        <div class="field-group">
+          <label for="spiderfoot-authorization-scope">Authorization scope</label>
+          <input id="spiderfoot-authorization-scope" name="authorization_scope" type="text" autocomplete="off" placeholder="Describe the approved investigation scope" required>
+        </div>
+        <label class="tool-consent" for="spiderfoot-authorization-confirmed">
+          <input id="spiderfoot-authorization-confirmed" name="authorization_confirmed" type="checkbox" required>
+          I confirm I am authorized to investigate this exact, allowlisted target.
+        </label>
+        <button class="button button-primary tool-start-button" id="spiderfoot-start" type="submit" disabled>
+          <span class="button-spinner" id="spiderfoot-spinner" aria-hidden="true" hidden></span>
+          <span id="spiderfoot-start-label">Start SpiderFoot investigation</span>
+        </button>
+      </form>
+      <p class="tool-status" id="spiderfoot-scan-status" data-state="ready" role="status" aria-live="polite">
+        No investigation started.
+      </p>
+      <button class="button button-quiet" id="spiderfoot-refresh" type="button" hidden>
+        Resume status check
+      </button>
+      <div class="tool-results" id="spiderfoot-results" aria-live="polite"></div>
+    </section>
+
+    <footer class="data-attribution" aria-label="Dataset attribution">
+      <a href="https://db-ip.com" rel="noopener noreferrer">IP Geolocation by DB-IP</a>
+    </footer>
+
+    <div class="sr-only" id="live-status" aria-live="polite"></div>
+    <div class="sr-only" id="api-status" data-state="checking">
+      <span id="api-status-text">Checking local API</span>
+    </div>
+    <div class="sr-only" id="export-message" role="status" aria-live="polite"></div>
   </body>
 </html>

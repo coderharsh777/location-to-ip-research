@@ -1,0 +1,338 @@
+41.70.0.0,41.70.29.255,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+41.70.30.0,41.70.30.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+41.70.31.0,41.70.125.255,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+41.70.126.0,41.70.126.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.70.127.0,41.70.127.255,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+41.75.112.0,41.75.112.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.75.113.0,41.75.113.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+41.75.114.0,41.75.121.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.75.122.0,41.75.122.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+41.75.123.0,41.75.125.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.75.126.0,41.75.126.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+41.75.127.0,41.75.127.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.77.8.0,41.77.10.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+41.77.11.0,41.77.11.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+41.77.12.0,41.77.12.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+41.77.13.0,41.77.13.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+41.77.14.0,41.77.14.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+41.77.15.0,41.77.15.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+41.78.56.0,41.78.57.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.78.58.0,41.78.58.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.78.59.0,41.78.59.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.78.216.0,41.78.219.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+41.78.248.0,41.78.249.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+41.78.250.0,41.78.250.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+41.78.251.0,41.78.251.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+41.79.88.0,41.79.89.15,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.79.89.16,41.79.91.255,AF,MW,Southern Region,Blantyre,-15.7849,35.0055
+41.87.0.0,41.87.17.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.87.18.0,41.87.18.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.87.19.0,41.87.19.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.87.20.0,41.87.23.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.87.24.0,41.87.29.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.87.30.0,41.87.31.255,AF,MW,Southern Region,Blantyre,-15.8023,35.0508
+41.190.92.0,41.190.92.255,AF,MW,Southern Region,Makata,-15.7872,35.0305
+41.190.93.0,41.190.94.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.190.95.0,41.190.95.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+41.216.228.0,41.216.228.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+41.216.229.0,41.216.230.139,AF,MW,Southern Region,Limbe,-15.8084,35.0574
+41.216.230.140,41.216.230.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+41.216.231.0,41.216.231.255,AF,MW,Southern Region,Limbe,-15.8084,35.0574
+41.217.216.0,41.217.219.79,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.217.219.80,41.217.219.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+41.221.96.0,41.221.102.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.221.103.0,41.221.103.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+41.221.104.0,41.221.104.255,AF,MW,Southern Region,Blantyre,-15.8023,35.0508
+41.221.105.0,41.221.111.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+41.222.184.0,41.222.191.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+45.221.25.0,45.221.25.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7849,35.0055
+57.82.90.0,57.82.91.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+66.36.203.0,66.36.203.255,AF,MW,Central Region,Lilongwe,-13.9608,33.7974
+84.254.168.0,84.254.168.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+98.97.162.0,98.97.163.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.36.145.0,102.36.145.255,AF,MW,Southern Region,Blantyre,-15.7958,35.0227
+102.70.0.0,102.70.0.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+102.70.1.0,102.70.1.255,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+102.70.2.0,102.70.4.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.70.5.0,102.70.5.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.70.6.0,102.70.6.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.70.7.0,102.70.7.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.70.8.0,102.70.10.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.70.11.0,102.70.11.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.70.12.0,102.70.14.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.70.15.0,102.70.15.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.70.16.0,102.70.87.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.70.88.0,102.70.88.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.89.0,102.70.89.255,AF,MW,Southern Region,Phalombe,-15.8063,35.6507
+102.70.90.0,102.70.90.255,AF,MW,Southern Region,Ngabu,-16.4943,34.9115
+102.70.91.0,102.70.91.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+102.70.92.0,102.70.92.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.93.0,102.70.93.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+102.70.94.0,102.70.94.255,AF,MW,Southern Region,Makata,-15.7872,35.0305
+102.70.95.0,102.70.96.19,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.96.20,102.70.96.187,AF,MW,Northern Region,Mzimba,-11.9,33.6
+102.70.96.188,102.70.98.25,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.98.26,102.70.98.238,AF,MW,Northern Region,Mzuzu,-11.4656,34.0207
+102.70.98.239,102.70.99.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.100.0,102.70.100.255,AF,MW,Central Region,Dowa,-13.654,33.9375
+102.70.101.0,102.70.102.109,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.102.110,102.70.102.255,AF,MW,Northern Region,Mzimba,-11.9,33.6
+102.70.103.0,102.70.104.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.105.0,102.70.105.255,AF,MW,Central Region,Salima,-13.7804,34.4587
+102.70.106.0,102.70.107.13,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.107.14,102.70.107.255,AF,MW,Northern Region,Mzuzu,-11.4656,34.0207
+102.70.108.0,102.70.109.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.70.110.0,102.70.111.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.112.0,102.70.112.255,AF,MW,Southern Region,Makata,-15.7872,35.0305
+102.70.113.0,102.70.113.255,AF,MW,Southern Region,Ngabu,-16.4943,34.9115
+102.70.114.0,102.70.114.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.70.115.0,102.70.115.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.70.116.0,102.70.117.59,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+102.70.117.60,102.70.118.95,AF,MW,Southern Region,Makata,-15.7872,35.0305
+102.70.118.96,102.70.118.255,AF,MW,Southern Region,Mangochi,-14.4782,35.2645
+102.70.119.0,102.70.119.255,AF,MW,Southern Region,Thyolo,-16.0678,35.1405
+102.70.120.0,102.71.255.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.130.101.0,102.130.101.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+102.132.122.0,102.132.122.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.176.250.0,102.176.250.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7877,35.0036
+102.202.223.0,102.202.223.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.206.152.0,102.206.155.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.208.52.0,102.208.52.255,AF,MW,Southern Region,Blantyre (Ginnery Corner),-15.803,35.0216
+102.209.16.0,102.209.16.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+102.209.17.0,102.209.17.255,AF,MW,Central Region,Lilongwe (City Centre),-13.9621,33.7937
+102.209.60.0,102.209.61.255,AF,MW,Southern Region,Blantyre (Mount Pleasant),-15.7983,35.0158
+102.209.62.0,102.209.62.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.209.63.0,102.209.63.255,AF,MW,Southern Region,Blantyre (Mount Pleasant),-15.7983,35.0158
+102.211.20.0,102.211.21.255,AF,MW,Central Region,Lilongwe (Bwaila West),-13.9838,33.759
+102.211.23.0,102.211.23.255,AF,MW,Central Region,Lilongwe (City Centre),-13.9592,33.7926
+102.212.217.0,102.212.217.255,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+102.213.28.0,102.213.31.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+102.213.177.0,102.213.177.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+102.218.160.0,102.218.163.255,AF,MW,Central Region,Lilongwe (Chigoneka),-13.9499,33.7671
+102.219.182.0,102.219.183.255,AF,MW,Southern Region,Blantyre (Kabula),-15.7833,35.0038
+102.220.250.0,102.220.250.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+102.223.95.0,102.223.95.255,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+104.23.249.0,104.23.249.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+104.156.207.0,104.156.207.255,AF,MW,Central Region,Lilongwe,-13.9626,33.7741
+105.234.0.0,105.234.161.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+105.234.162.0,105.234.162.255,AF,MW,Southern Region,Balaka,-14.9793,34.9557
+105.234.163.0,105.234.165.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+105.234.166.0,105.234.166.255,AF,MW,Southern Region,Makata,-15.7872,35.0305
+105.234.167.0,105.234.173.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+105.234.174.0,105.234.174.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+105.234.175.0,105.234.175.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+105.234.176.0,105.234.177.44,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+105.234.177.45,105.234.177.252,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+105.234.177.253,105.234.178.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+105.234.179.0,105.234.179.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+105.234.180.0,105.234.180.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+105.234.181.0,105.234.181.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+105.234.182.0,105.234.182.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+105.234.183.0,105.234.255.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+129.140.0.0,129.140.0.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+129.140.1.0,129.140.255.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+137.64.0.0,137.64.0.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+137.64.1.0,137.64.255.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+137.115.0.0,137.115.0.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+137.115.1.0,137.115.1.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+137.115.2.0,137.115.3.12,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+137.115.3.13,137.115.3.239,AF,MW,Northern Region,Rumphi,-11.0186,33.8575
+137.115.3.240,137.115.5.3,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+137.115.5.4,137.115.5.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+137.115.6.0,137.115.6.255,AF,MW,Southern Region,Neno,-15.3981,34.6534
+137.115.7.0,137.115.7.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+137.115.8.0,137.115.8.255,AF,MW,Southern Region,Neno,-15.3981,34.6534
+137.115.9.0,137.115.9.255,AF,MW,Central Region,Nkhotakota,-12.9274,34.2961
+137.115.10.0,137.115.11.3,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+137.115.11.4,137.115.11.255,AF,MW,Northern Region,Mzimba,-11.9,33.6
+137.115.12.0,137.115.255.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+137.196.0.0,137.196.0.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+137.196.1.0,137.196.255.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+153.67.82.0,153.67.83.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+154.66.120.0,154.66.120.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+154.66.121.0,154.66.121.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+154.66.122.0,154.66.122.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+154.66.123.0,154.66.123.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+154.66.124.0,154.66.127.255,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+160.225.72.0,160.225.74.255,AF,MW,Southern Region,Balaka,-14.9876,34.9562
+164.137.129.0,164.137.129.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+164.137.237.0,164.137.237.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+168.253.224.0,168.253.232.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+168.253.233.0,168.253.235.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+168.253.236.0,168.253.248.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+168.253.249.0,168.253.254.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+168.253.255.0,168.253.255.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+169.255.52.0,169.255.55.255,AF,MW,Southern Region,Blantyre (Mandala),-15.787,35.0054
+186.247.51.0,186.247.51.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+192.145.160.0,192.145.163.255,AF,MW,Southern Region,Blantyre (Sunnyside Suburb),-15.7946,34.9922
+196.11.80.0,196.11.80.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.11.81.0,196.11.81.255,AF,MW,Central Region,Lilongwe (City Centre),-13.9611,33.7991
+196.11.82.0,196.11.84.255,AF,MW,Central Region,Lilongwe (Mphungu),-13.9544,33.8104
+196.11.85.0,196.11.85.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.11.86.0,196.11.87.255,AF,MW,Central Region,Lilongwe (Mphungu),-13.9544,33.8104
+196.32.208.0,196.32.215.255,AF,MW,Central Region,Lilongwe (Maula),-13.9724,33.7623
+196.45.188.0,196.45.189.31,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.45.189.32,196.45.190.255,AF,MW,Southern Region,Blantyre (Chichiri),-15.7964,35.0264
+196.45.191.0,196.45.191.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.48.126.0,196.48.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.49.72.0,196.49.72.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+196.49.106.0,196.49.106.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.49.118.0,196.49.118.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.56.126.0,196.56.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.57.126.0,196.57.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.58.126.0,196.58.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.60.122.0,196.60.122.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.60.254.0,196.60.254.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.196.126.0,196.196.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.197.126.0,196.197.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.198.126.0,196.198.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.199.126.0,196.199.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+196.216.8.0,196.216.9.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+196.216.10.0,196.216.10.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+196.216.11.0,196.216.15.255,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+196.223.27.0,196.223.27.255,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+197.211.96.0,197.211.96.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.97.0,197.211.97.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+197.211.98.0,197.211.98.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.99.0,197.211.99.255,AF,MW,Southern Region,Blantyre,-15.785,35.0085
+197.211.100.0,197.211.101.255,AF,MW,Southern Region,Makata,-15.7872,35.0305
+197.211.102.0,197.211.102.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.103.0,197.211.104.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+197.211.105.0,197.211.105.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.106.0,197.211.106.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+197.211.107.0,197.211.107.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.108.0,197.211.108.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+197.211.109.0,197.211.109.255,AF,MW,Southern Region,Makata,-15.7872,35.0305
+197.211.110.0,197.211.110.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.111.0,197.211.111.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+197.211.112.0,197.211.118.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.119.0,197.211.119.255,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+197.211.120.0,197.211.120.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.121.0,197.211.121.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+197.211.122.0,197.211.126.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+197.211.127.0,197.211.127.255,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+208.148.168.0,208.148.169.255,AF,MW,Southern Region,Blantyre,-15.7837,35.0032
+212.96.26.0,212.96.26.255,AF,MW,Central Region,Lilongwe,-13.9626,33.7741
+213.185.118.0,213.185.118.255,AF,MW,Central Region,Lilongwe,-13.9626,33.7741
+216.234.216.0,216.234.217.255,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+217.113.80.0,217.113.80.255,AF,MW,Southern Region,Blantyre (Mudi),-15.8049,35.058
+2001:470:2898::,2001:470:2898:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:470:8832::,2001:470:8832:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:470:efab::,2001:470:efab:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:470:f3f7::,2001:470:f3f7:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:470:fb09::,2001:470:fb09:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:43f8:20::,2001:43f8:20:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe (Maula),-13.9724,33.7623
+2001:43f8:380::,2001:43f8:380:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+2001:43f8:1130::,2001:43f8:1130:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Mandala),-15.7877,35.0036
+2001:43f8:13a0::,2001:43f8:13a0:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+2001:43f8:13e0::,2001:43f8:13e0:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.7667,35.0168
+2001:43f8:1640::,2001:43f8:1640:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+2001:43f8:1720::,2001:43f8:1721:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:43fc:800::,2001:43fc:800:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:43fc:d000::,2001:43fc:d000:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:43fd:1000::,2001:43fd:1000:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:43fd:d000::,2001:43fd:d000:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:43fd:f000::,2001:43fd:f000:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Ginnery Corner),-15.803,35.0216
+2001:43ff:4800::,2001:43ff:4800:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:43ff:f000::,2001:43ff:f000:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2001:4820::,2001:4820:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Chichiri),-15.7964,35.0264
+2001:4b28:3f00::,2001:4b28:3fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2400:cb00:1045::,2400:cb00:1045:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2401:b60:1890::,2401:b60:189f:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2600:70ff:f087::,2600:70ff:f087:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2602:814:fe6c::,2602:814:fe6f:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2605:59c0:2f00::,2605:59c0:2fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2605:59ca:8900::,2605:59ca:89ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2606:54c0:48f0::,2606:54c0:48f7:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2606:54c0:48f8::,2606:54c0:48ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a01:528:3f00::,2a01:528:3fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:26f7:d480:4000::,2a02:26f7:d480:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5740:126::,2a02:5740:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5741:126::,2a02:5741:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5742:126::,2a02:5742:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5743:126::,2a02:5743:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5744:126::,2a02:5744:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5745:126::,2a02:5745:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5746:126::,2a02:5746:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a02:5747:126::,2a02:5747:126:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a04:1d45:3f00::,2a04:1d45:3fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a04:1d46:3f00::,2a04:1d46:3fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a04:4e41:1eb::,2a04:4e41:1eb:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a04:4e41:12c9::,2a04:4e41:12c9:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a04:4e41:1320::,2a04:4e41:1320:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a04:4e41:1616::,2a04:4e41:1616:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a04:4e41:7416::,2a04:4e41:7416:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a07:d887:9b00::,2a07:d887:9bff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.2543,34.3015
+2a09:4c0:a400::,2a09:4c0:a4ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a09:bac1:5000::,2a09:bac1:5000:8:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac1:5020::,2a09:bac1:5020:8:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac1:5040::,2a09:bac1:5040:8:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac1:5060::,2a09:bac1:5060:8:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac2:48f0::,2a09:bac2:48f7:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac2:48f8::,2a09:bac2:48ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a09:bac3:48f0::,2a09:bac3:48f7:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac3:48f8::,2a09:bac3:48ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a09:bac4:4d0::,2a09:bac4:4d7:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a09:bac4:14d0::,2a09:bac4:14d7:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a09:bac5:49a0::,2a09:bac5:49a7:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac5:49a8::,2a09:bac5:49af:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a09:bac6:49a0::,2a09:bac6:49a7:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.788,35.0133
+2a09:bac6:49a8::,2a09:bac6:49af:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a0a:6044:779c::,2a0a:6044:779c:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a0c:9a46:39c::,2a0c:9a46:39c:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a0d:2684:9c::,2a0d:2684:9c:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a0e:97c0:4b9d::,2a0e:97c0:4b9d:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a0f:9403:b30::,2a0f:9403:b3f:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a10:500:2700::,2a10:500:27ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a10:ccc1:10f::,2a10:ccc1:10f:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a10:fa81:189b::,2a10:fa81:189b:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a11:a580:5000::,2a11:a580:50ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a11:a686:f000::,2a11:a686:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9626,33.7741
+2a11:f142:7000::,2a11:f142:7fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a12:f381:3f00::,2a12:f381:3fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a12:f382:3f00::,2a12:f382:3fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a13:241:3200::,2a13:241:32ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a13:a5c3:d164::,2a13:a5c3:d167:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a14:2d45:9b00::,2a14:2d45:9bff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.2543,34.3015
+2a14:67c2:84f::,2a14:67c2:84f:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2a14:7580:cf9b::,2a14:7580:cf9b:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0e:7800::,2c0e:78ff:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.8023,35.0508
+2c0e:7e80::,2c0e:7e80:0:fff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0e:7e80:0:1000::,2c0e:7e8f:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+2c0f:1300::,2c0f:1300:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Chichiri),-15.7964,35.0264
+2c0f:3740::,2c0f:3740:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe (City Centre),-13.9621,33.7937
+2c0f:4120::,2c0f:4120:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:57c0::,2c0f:57c0:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Mount Pleasant),-15.7983,35.0158
+2c0f:7300::,2c0f:7300:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe (Chigoneka),-13.9499,33.7671
+2c0f:ea60::,2c0f:ea60:101:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+2c0f:ea60:102::,2c0f:ea60:102:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:ea60:103::,2c0f:ea60:4ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+2c0f:ea60:500::,2c0f:ea60:501:ff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:ea60:501:100::,2c0f:ea60:501:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+2c0f:ea60:502::,2c0f:ea60:502:ff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:ea60:502:100::,2c0f:ea60:40ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+2c0f:ea60:4100::,2c0f:ea60:4100:ff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:ea60:4100:100::,2c0f:ea60:7fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Zomba,-15.3766,35.3357
+2c0f:ea60:8000::,2c0f:ea60:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:ea80::,2c0f:ea80:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:eb00:1200::,2c0f:eb00:12ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:eba8::,2c0f:eba8:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:edb8::,2c0f:edb8:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:f510::,2c0f:f510:0:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:f510:1::,2c0f:f510:41ff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe (City Centre),-13.9611,33.7991
+2c0f:f510:4200::,2c0f:f510:4200:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:f510:4201::,2c0f:f510:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe (City Centre),-13.9611,33.7991
+2c0f:f9a0::,2c0f:f9a0:1fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+2c0f:f9a0:2000::,2c0f:f9a0:7fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:f9a0:8000::,2c0f:f9a0:8fff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+2c0f:f9a0:9000::,2c0f:f9a0:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:fac0::,2c0f:fac0:2:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+2c0f:fac0:3::,2c0f:fac0:3:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9669,33.7873
+2c0f:fac0:4::,2c0f:fac0:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+2c0f:fc48::,2c0f:fc48:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Kanjedza),-15.8084,35.0574
+2c0f:fc58::,2c0f:fc58:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre (Mandala),-15.7858,35.0072
+2c0f:fd50::,2c0f:fd50:1:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+2c0f:fd50:3::,2c0f:fd50:3:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:fd50:5::,2c0f:fd50:5:ffff:ffff:ffff:ffff:ffff,AF,MW,Central Region,Lilongwe,-13.9865,33.7681
+2c0f:fd50:7::,2c0f:fd50:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.7894,35.0042
+2c0f:fde8::,2c0f:fde8:ffff:ffff:ffff:ffff:ffff:ffff,AF,MW,Southern Region,Blantyre,-15.7849,35.0055

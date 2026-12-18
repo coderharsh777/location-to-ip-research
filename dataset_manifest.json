@@ -5,10 +5,19 @@
     "status": "inferred_from_local_filename"
   },
   "original_file_path": "D:\\Projects\\spiderfoot-4.0\\dbip-city-lite-2026-10.csv\\dbip-city-lite-2026-10.csv",
+  "local_file_provenance": {
+    "status": "SUPPLIED_BY_TEACHER",
+    "supplied_by": "professor/teacher",
+    "original_download_history": "unverified"
+  },
+  "original_publisher": {
+    "value": "DB-IP",
+    "status": "identified_from_dataset_information_original_download_history_unverified"
+  },
   "file_size_bytes": 692751220,
   "sha256": {
     "value": "28f4b1e7ddcf8d88768383d6b3140b4eac726b27448d1eb94a99a97637352711",
-    "status": "verified_by_chunked_read"
+    "status": "verified_by_chunked_read_against_recorded_baseline"
   },
   "date_inspected": "2026-12-04",
   "csv_structure": {
@@ -60,16 +69,21 @@
   },
   "source_url": {
     "value": "https://db-ip.com/db/download/ip-to-city-lite",
-    "status": "official_dataset_page_verified_local_file_provenance_unconfirmed"
+    "status": "official_publisher_identified_original_download_history_unverified"
   },
   "license": {
     "value": "CC BY 4.0 for DB-IP Lite, according to the official dataset page",
     "status": "official_terms_checked_local_artifact_coverage_not_verified",
-    "attribution_status": "required_by_vendor_terms_local_artifact_compliance_not_verified"
+    "attribution_status": "required_by_vendor_terms_dashboard_attribution_implemented_full_license_compliance_unverified",
+    "dashboard_attribution": {
+      "text": "IP Geolocation by DB-IP",
+      "url": "https://db-ip.com",
+      "status": "implemented_in_dashboard"
+    }
   },
   "verification_status": {
     "file_presence_and_size": "verified",
-    "sha256": "verified",
+    "sha256": "verified_against_recorded_baseline",
     "headerless_eight_field_layout": "observed_in_sample",
     "ipv4_and_ipv6_presence": "ipv4_observed_in_first_100000_records_ipv6_observed_at_file_tail",
     "sample_validation": {
@@ -120,12 +134,14 @@
       "dataset_geographic_accuracy": "not assessed"
     },
     "full_dataset_integrity": "full streaming validation completed for implemented structural and range checks; provenance and geographic accuracy are not certified",
-    "dataset_release_and_source": "filename_suggests_october_2026_vendor_release_not_independently_confirmed",
-    "license_for_local_copy": "pending_provenance_confirmation"
+    "dataset_release_and_source": "publisher_db_ip_identified_release_inferred_from_filename_original_download_history_unverified",
+    "license_for_local_copy": "cc_by_4_0_identified_local_copy_coverage_not_independently_authenticated"
   },
   "notes": [
     "The SHA-256 was calculated by reading the file sequentially in 8 MiB chunks; the CSV was not loaded into memory.",
     "The full streaming validation checks structural and range properties only; it does not establish dataset provenance or geographic accuracy.",
+    "The local CSV was supplied to the student by their professor/teacher; this does not verify the teacher's original download history.",
+    "DB-IP is identified as the original publisher from dataset information; the exact original download history remains unverified.",
     "Geolocation coordinates are approximate dataset associations and do not prove physical device location."
   ]
 }

@@ -1,5 +1,6 @@
 """HTTP tests for the local geographic discovery API."""
 
+import hashlib
 import json
 import tempfile
 import unittest
@@ -8,8 +9,9 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from web.backend.app import app
-from web.backend.services import get_discovery_engine
+from web.backend.services import get_discovery_engine, get_worldwide_index
 from location_ip_research.services.discovery_engine import DiscoveryEngine
+from location_ip_research.services.spatial_index import SpatialIndex
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_PATH = PROJECT_ROOT / "tests" / "fixtures" / "geographic_records.csv"
@@ -20,6 +22,12 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
         self.temporary_directory = tempfile.TemporaryDirectory()
         self.manifest_path = Path(self.temporary_directory.name) / "manifest.json"
         self._write_manifest(FIXTURE_PATH)
+        self.index = SpatialIndex(
+            Path(self.temporary_directory.name) / "worldwide.sqlite3",
+            FIXTURE_PATH,
+            self.manifest_path,
+        )
+        self.index.build()
         self.engine = DiscoveryEngine(
             dataset_path=FIXTURE_PATH,
             manifest_path=self.manifest_path,
@@ -33,6 +41,7 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
         self.temporary_directory.cleanup()
 
     def _write_manifest(self, dataset_path: Path) -> None:
+        digest = hashlib.sha256(dataset_path.read_bytes()).hexdigest()
         self.manifest_path.write_text(
             json.dumps(
                 {
@@ -43,7 +52,7 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
                         "status": "inferred_from_synthetic_filename",
                     },
                     "sha256": {
-                        "value": "synthetic-checksum",
+                        "value": digest,
                         "status": "synthetic-verification",
                     },
                     "source_url": {
@@ -65,6 +74,25 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
 
     def _use_engine(self, engine: DiscoveryEngine) -> None:
         app.dependency_overrides[get_discovery_engine] = lambda: engine
+        app.dependency_overrides[get_worldwide_index] = lambda: self.index
+
+    def _index_dataset_rows(self, rows: list[str]) -> None:
+        dataset_path = Path(self.temporary_directory.name) / "edge-records.csv"
+        dataset_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+        self._write_manifest(dataset_path)
+        self.index = SpatialIndex(
+            Path(self.temporary_directory.name) / "edge-records.sqlite3",
+            dataset_path,
+            self.manifest_path,
+        )
+        self.index.build()
+        self._use_engine(
+            DiscoveryEngine(
+                dataset_path=dataset_path,
+                manifest_path=self.manifest_path,
+                candidate_limit=10,
+            )
+        )
 
     def test_health_reports_process_status_only(self) -> None:
         response = self.client.get("/api/health")
@@ -81,18 +109,18 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200, response.text)
         result = response.json()
-        self.assertEqual(result["records_examined"], 8)
+        self.assertEqual(result["records_examined"], 3)
         self.assertEqual(result["candidate_records_found"], 3)
         self.assertEqual(result["ipv4_candidates"], 2)
         self.assertEqual(result["ipv6_candidates"], 1)
         self.assertEqual(result["total_candidate_count"], 3)
         self.assertEqual(result["returned_candidate_count"], 2)
         self.assertTrue(result["candidates_truncated"])
-        self.assertEqual(result["skipped_missing_coordinates"], 1)
-        self.assertEqual(result["skipped_invalid_coordinates"], 1)
-        self.assertEqual(result["skipped_invalid_ip_ranges"], 1)
-        self.assertEqual(result["skipped_malformed_rows"], 1)
-        self.assertEqual(result["records_outside_radius"], 1)
+        self.assertEqual(result["skipped_missing_coordinates"], 0)
+        self.assertEqual(result["skipped_invalid_coordinates"], 0)
+        self.assertEqual(result["skipped_invalid_ip_ranges"], 0)
+        self.assertEqual(result["skipped_malformed_rows"], 0)
+        self.assertEqual(result["records_outside_radius"], 0)
         self.assertEqual(len(result["candidates"]["ipv4"]), 1)
         self.assertEqual(len(result["candidates"]["ipv6"]), 1)
         self.assertNotIn("candidate_limit", result)
@@ -103,10 +131,106 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
         self.assertEqual(result["provenance_status"], "PATH_MATCH")
         self.assertEqual(
             result["source_provenance"]["sha256"],
-            "synthetic-checksum",
+            hashlib.sha256(FIXTURE_PATH.read_bytes()).hexdigest(),
+        )
+        self.assertEqual(
+            result["candidates"]["ipv4"][0]["ip_start"],
+            "10.0.0.0",
+        )
+        self.assertEqual(
+            result["candidates"]["ipv4"][0]["ip_end"],
+            "10.255.255.255",
         )
         self.assertFalse(result["geographic_accuracy_verified"])
         self.assertGreaterEqual(result["processing_duration_seconds"], 0)
+
+    def test_discovery_reports_only_a_fully_validated_database_record_count(self) -> None:
+        manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
+        manifest["verification_status"]["full_streaming_validation"] = {
+            "status": "completed",
+            "records_read": 3,
+            "valid_records": 3,
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        response = self.client.post(
+            "/api/geographic-discovery",
+            json={"latitude": 0, "longitude": 0, "radius_km": 20},
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["database_record_count"], 3)
+
+        manifest["verification_status"]["full_streaming_validation"]["valid_records"] = 2
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        response = self.client.post(
+            "/api/geographic-discovery",
+            json={"latitude": 0, "longitude": 0, "radius_km": 20},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIsNone(response.json()["database_record_count"])
+
+    def test_radius_search_finds_records_across_the_antimeridian(self) -> None:
+        self._index_dataset_rows(
+            [
+                "198.51.100.0,198.51.100.255,AS,US,CA,AcrossDateline,0,-179.9",
+                "203.0.113.0,203.0.113.255,AS,US,CA,FarAway,0,170",
+            ]
+        )
+
+        response = self.client.post(
+            "/api/geographic-discovery",
+            json={"latitude": 0, "longitude": 179.9, "radius_km": 30},
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["total_candidate_count"], 1)
+        candidate = response.json()["candidates"]["ipv4"][0]
+        self.assertEqual(candidate["city"], "AcrossDateline")
+        self.assertAlmostEqual(candidate["distance_km"], 22.24, delta=0.1)
+
+    def test_haversine_filter_excludes_bounding_box_corner_false_positive(self) -> None:
+        self._index_dataset_rows(
+            [
+                "198.51.100.0,198.51.100.255,AS,US,CA,InsideRadius,0.1,0.1",
+                "203.0.113.0,203.0.113.255,AS,US,CA,OutsideRadius,0.15,0.15",
+            ]
+        )
+
+        response = self.client.post(
+            "/api/geographic-discovery",
+            json={"latitude": 0, "longitude": 0, "radius_km": 20},
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()
+        self.assertEqual(result["records_examined"], 2)
+        self.assertEqual(result["total_candidate_count"], 1)
+        self.assertEqual(result["records_outside_radius"], 1)
+        self.assertEqual(
+            result["candidates"]["ipv4"][0]["city"],
+            "InsideRadius",
+        )
+
+    def test_radius_search_includes_all_longitudes_when_reaching_a_pole(self) -> None:
+        self._index_dataset_rows(
+            [
+                "198.51.100.0,198.51.100.255,AS,US,CA,NearNorthPole,89.9,179",
+                "203.0.113.0,203.0.113.255,AS,US,CA,Equator,0,0",
+            ]
+        )
+
+        response = self.client.post(
+            "/api/geographic-discovery",
+            json={"latitude": 89.9, "longitude": 0, "radius_km": 30},
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["total_candidate_count"], 1)
+        self.assertEqual(
+            response.json()["candidates"]["ipv4"][0]["city"],
+            "NearNorthPole",
+        )
 
     def test_invalid_latitude_and_longitude_are_rejected(self) -> None:
         for field, value in (("latitude", 91), ("longitude", -181)):
@@ -174,7 +298,7 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 422)
 
-    def test_missing_dataset_returns_service_unavailable(self) -> None:
+    def test_indexed_discovery_does_not_require_the_source_csv(self) -> None:
         missing_dataset = Path(self.temporary_directory.name) / "missing.csv"
         missing_engine = DiscoveryEngine(
             dataset_path=missing_dataset,
@@ -184,15 +308,32 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
 
         response = self.client.post(
             "/api/geographic-discovery",
+            json={"latitude": 0, "longitude": 0, "radius_km": 20},
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["total_candidate_count"], 3)
+        self.assertEqual(response.json()["provenance_status"], "PATH_UNAVAILABLE")
+        self.assertNotIn(self.temporary_directory.name, response.text)
+
+    def test_missing_spatial_index_returns_service_unavailable(self) -> None:
+        missing_index = SpatialIndex(
+            Path(self.temporary_directory.name) / "missing.sqlite3",
+            FIXTURE_PATH,
+            self.manifest_path,
+        )
+        app.dependency_overrides[get_worldwide_index] = lambda: missing_index
+
+        response = self.client.post(
+            "/api/geographic-discovery",
             json={"latitude": 0, "longitude": 0, "radius_km": 5},
         )
 
         self.assertEqual(response.status_code, 503)
         self.assertEqual(
             response.json()["detail"],
-            "The configured discovery dataset is unavailable.",
+            "The derived worldwide spatial index is unavailable.",
         )
-        self.assertNotIn(self.temporary_directory.name, response.text)
 
     def test_missing_manifest_status_is_preserved(self) -> None:
         missing_manifest_engine = DiscoveryEngine(
@@ -217,7 +358,7 @@ class GeographicDiscoveryApiTests(unittest.TestCase):
 
     def test_unexpected_discovery_error_returns_safe_server_error(self) -> None:
         class FailingEngine:
-            def discover(self, *args, **kwargs):
+            def discover_from_spatial_index(self, *args, **kwargs):
                 raise RuntimeError("internal detail: local path")
 
         app.dependency_overrides[get_discovery_engine] = lambda: FailingEngine()

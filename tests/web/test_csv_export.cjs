@@ -3,15 +3,27 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const { buildCsv, createFilename } = require("../../web/frontend/csv-export.js");
+const {
+  buildCsv,
+  buildCameraCsv,
+  buildCandidateRangesCsv,
+  createFilename,
+  createCameraFilename,
+  createCandidateRangesFilename,
+} = require("../../web/frontend/csv-export.js");
+const CandidateManagement = require("../../web/frontend/candidate-management.js");
 
 const headers = [
   "search_id",
+  "report_generated_at_utc",
   "search_latitude",
   "search_longitude",
   "search_radius_km",
   "dataset_name",
   "dataset_release_identifier",
+  "source_path",
+  "source_url",
+  "source_sha256",
   "geographic_accuracy_verified",
   "candidates_truncated",
   "total_candidate_count",
@@ -30,6 +42,8 @@ const headers = [
   "geographic_granularity",
   "evidence_limitations",
   "result_label",
+  "confidence",
+  "confidence_basis",
 ];
 
 function column(name) {
@@ -64,6 +78,11 @@ function result(overrides = {}) {
     search_radius_km: 5,
     dataset_name: "Synthetic DB",
     dataset_release_identifier: "test-release",
+    source_provenance: {
+      source_path: "data/dbip-city-lite-2026-10.csv",
+      source_url: "https://db-ip.com",
+      sha256: "abc123",
+    },
     geographic_accuracy_verified: false,
     candidates_truncated: false,
     total_candidate_count: 1,
@@ -127,7 +146,7 @@ test("exports stable metadata columns and both retained address families", () =>
     candidates: { ipv4: [candidate()], ipv6: [ipv6] },
     total_candidate_count: 2,
     returned_candidate_count: 2,
-  }));
+  }), new Date("2026-12-18T04:30:00.000Z"));
   const rows = parseCsv(csv);
 
   assert.deepEqual(rows[0], headers);
@@ -137,7 +156,13 @@ test("exports stable metadata columns and both retained address families", () =>
   assert.equal(rows[2][column("address_family")], "6");
   assert.equal(rows[2][column("ip_start")], "2001:db8::");
   assert.equal(rows[1][column("search_id")], "search-123");
+  assert.equal(rows[1][column("report_generated_at_utc")], "2026-12-18T04:30:00.000Z");
+  assert.equal(rows[1][column("source_path")], "data/dbip-city-lite-2026-10.csv");
+  assert.equal(rows[1][column("source_url")], "https://db-ip.com");
+  assert.equal(rows[1][column("source_sha256")], "abc123");
   assert.equal(rows[1][column("geographic_accuracy_verified")], "false");
+  assert.equal(rows[1][column("confidence")], "not_assessed");
+  assert.match(rows[1][column("confidence_basis")], /not quantified/);
   assert.deepEqual(
     JSON.parse(rows[1][column("evidence_limitations")]),
     ["Approximate dataset coordinates", "Not verified device location"],
@@ -233,5 +258,253 @@ test("creates a safe descriptive filename with a timestamp fallback", () => {
   assert.equal(
     createFilename({}, new Date("2026-12-15T12:30:45.123Z")),
     "geographic-discovery-2026-12-15T12-30-45-123Z.csv",
+  );
+});
+
+test("filters candidate ranges by country, family, and classification", () => {
+  const resultValue = result({
+    candidates: {
+      ipv4: [
+        candidate({ country: "US", ip_start: "10.0.0.0", ip_end: "10.255.255.255" }),
+        candidate({ country: "PK", ip_start: "192.0.2.0", ip_end: "192.0.2.255" }),
+      ],
+      ipv6: [
+        candidate({
+          address_family: 6,
+          country: "US",
+          ip_start: "2001:db8::",
+          ip_end: "2001:db8::ffff",
+        }),
+      ],
+    },
+  });
+  const classifications = [
+    { classification: "private" },
+    { classification: "mixed" },
+    { classification: "special_purpose" },
+  ];
+  const entries = CandidateManagement.flattenCandidates(resultValue, classifications);
+  const filtered = CandidateManagement.filterCandidates(entries, {
+    country: "US",
+    family: "ipv6",
+    classification: "special_purpose",
+  });
+
+  assert.equal(entries.length, 3);
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].candidate.ip_start, "2001:db8::");
+});
+
+test("selection and deselection retain separate family counts", () => {
+  const entries = CandidateManagement.flattenCandidates(result({
+    candidates: {
+      ipv4: [candidate()],
+      ipv6: [candidate({ address_family: 6, ip_start: "2001:db8::", ip_end: "2001:db8::ffff" })],
+    },
+  }));
+  let selected = CandidateManagement.toggleSelection(new Set(), entries[0].id, true);
+  selected = CandidateManagement.toggleSelection(selected, entries[1].id, true);
+  assert.deepEqual(CandidateManagement.countSelected(entries, selected), {
+    total: 2,
+    ipv4: 1,
+    ipv6: 1,
+  });
+  selected = CandidateManagement.toggleSelection(selected, entries[0].id, false);
+  assert.deepEqual(CandidateManagement.countSelected(entries, selected), {
+    total: 1,
+    ipv4: 0,
+    ipv6: 1,
+  });
+});
+
+test("candidate CSV preserves large ranges and exports selected rows only", () => {
+  const resultValue = result({
+    candidates: {
+      ipv4: [
+        candidate({
+          ip_start: "10.0.0.0",
+          ip_end: "10.255.255.255",
+          country: "US",
+        }),
+      ],
+      ipv6: [
+        candidate({
+          address_family: 6,
+          ip_start: "2001:db8::",
+          ip_end: "2001:db8::ffff",
+          country: "US",
+        }),
+      ],
+    },
+  });
+  const entries = CandidateManagement.flattenCandidates(resultValue, [
+    { classification: "private", categories: ["private"], authorization_to_scan: "not_assessed" },
+    { classification: "special_purpose", categories: ["special_purpose"], authorization_to_scan: "not_assessed" },
+  ]);
+  const selectedIds = new Set([entries[0].id]);
+  const selectedEntries = entries.filter((entry) => selectedIds.has(entry.id));
+  const csv = buildCandidateRangesCsv(
+    resultValue,
+    selectedEntries,
+    new Date("2026-12-18T04:30:00.000Z"),
+  );
+  const rows = parseCsv(csv);
+  const headers = rows[0];
+
+  assert.equal(rows.length, 2);
+  assert.equal(rows[1][headers.indexOf("ip_start")], "10.0.0.0");
+  assert.equal(rows[1][headers.indexOf("ip_end")], "10.255.255.255");
+  assert.equal(rows[1][headers.indexOf("ip_version")], "4");
+  assert.equal(rows[1][headers.indexOf("record_count")], "1");
+  assert.equal(rows[1][headers.indexOf("classification")], "private");
+  assert.equal(rows[1][headers.indexOf("authorization_to_scan")], "not_assessed");
+  assert.equal(
+    rows[1][headers.indexOf("report_generated_at_utc")],
+    "2026-12-18T04:30:00.000Z",
+  );
+  assert.match(rows[1][headers.indexOf("geographic_limitations")], /Approximate IP geographic association/);
+  assert.equal(
+    createCandidateRangesFilename(
+      { search_id: "search/unsafe" },
+      new Date("2026-12-18T04:30:00.000Z"),
+    ),
+    "geographic-ip-candidates-search-unsafe.csv",
+  );
+});
+
+test("candidate CSV escapes geographic text and neutralizes formula-leading fields", () => {
+  const candidateRecord = candidate({
+    ip_start: "192.0.2.0",
+    ip_end: "192.0.2.255",
+    region: 'North "Quarter"\nAnnex',
+    city: "=HYPERLINK(\"https://example.invalid\")",
+  });
+  const entry = {
+    family: "ipv4",
+    candidate: candidateRecord,
+    classification: {
+      classification: "global",
+      categories: ["global"],
+      authorization_to_scan: "not_assessed",
+      limitations: ["Global routability does not authorize scanning."],
+    },
+  };
+  const rows = parseCsv(buildCandidateRangesCsv(
+    result(),
+    [entry],
+    new Date("2026-12-18T04:30:00.000Z"),
+  ));
+  const headers = rows[0];
+
+  assert.equal(rows[1][headers.indexOf("region")], 'North "Quarter"\nAnnex');
+  assert.equal(
+    rows[1][headers.indexOf("city")],
+    "'=HYPERLINK(\"https://example.invalid\")",
+  );
+  assert.match(rows[1][headers.indexOf("security_limitations")], /does not authorize scanning/);
+});
+
+test("candidate CSV preserves mixed-range uncertainty and unassessed authorization", () => {
+  const entry = {
+    family: "ipv4",
+    candidate: candidate({ ip_start: "192.0.1.255", ip_end: "192.0.2.1" }),
+    classification: {
+      classification: "mixed",
+      categories: ["global", "special_purpose"],
+      globally_routable: null,
+      authorization_to_scan: "not_assessed",
+      registry_version: "IANA snapshot",
+      limitations: ["Global routability does not authorize scanning."],
+      special_purpose_overlaps: [{ network: "192.0.2.0/24", name: "Documentation" }],
+    },
+  };
+  const rows = parseCsv(buildCandidateRangesCsv(result(), [entry]));
+  const headers = rows[0];
+
+  assert.equal(rows[1][headers.indexOf("classification")], "mixed");
+  assert.equal(rows[1][headers.indexOf("globally_routable")], "uncertain");
+  assert.equal(rows[1][headers.indexOf("authorization_to_scan")], "not_assessed");
+  assert.equal(rows[1][headers.indexOf("classification_registry_version")], "IANA snapshot");
+  assert.match(rows[1][headers.indexOf("special_purpose_overlaps")], /192.0.2.0\/24/);
+});
+
+test("exports camera classification, IP classification, association, source, confidence, and limitations", () => {
+  const rows = parseCsv(buildCameraCsv({
+    target: "192.0.2.10",
+    camera_identifications: [{
+      ip_address: "192.0.2.10",
+      result_label: "potential_camera",
+      potential_manufacturer: "Hikvision",
+      possible_model: "DS-2CD2043G2-I",
+      detected_services: [{ port: 554, service: "rtsp" }],
+      confidence: "high",
+      confidence_reasons: ["RTSP service banner"],
+      evidence_source: "Authorized Nmap service metadata",
+      scan_timestamp: "2026-12-18T04:30:00+00:00",
+      ip_classification: {
+        classification: "mixed",
+        categories: ["global", "private"],
+        globally_routable: null,
+        authorization_to_scan: "not_assessed",
+        registry_version: "test-registry",
+        special_purpose_overlaps: [{ network: "192.0.2.0/24", name: "documentation" }],
+        limitations: ["Classification is not authorization."],
+      },
+      geographic_association: {
+        source: "DB-IP",
+        status: "resolved",
+        ip_start: "192.0.2.0",
+        ip_end: "192.0.2.255",
+        country: "US",
+        region: "Test region",
+        city: "Test city",
+        latitude: 1.25,
+        longitude: 2.5,
+        coordinate_interpretation: "Approximate IP geographic association.",
+        geographic_accuracy_verified: false,
+      },
+      camera_location: {
+        status: "not_established",
+        latitude: null,
+        longitude: null,
+        interpretation: "Physical location is not established.",
+      },
+      limitations: ["Potential identification only."],
+    }],
+  }));
+  const index = (name) => rows[0].indexOf(name);
+
+  assert.equal(rows.length, 2);
+  assert.equal(rows[1][index("camera_classification")], "potential_camera");
+  assert.equal(rows[1][index("ip_classification")], "mixed");
+  assert.equal(rows[1][index("authorization_to_scan")], "not_assessed");
+  assert.equal(rows[1][index("geographic_association_source")], "DB-IP");
+  assert.equal(rows[1][index("geographic_city")], "Test city");
+  assert.equal(rows[1][index("camera_location_status")], "not_established");
+  assert.equal(rows[1][index("evidence_source")], "Authorized Nmap service metadata");
+  assert.equal(rows[1][index("scan_timestamp")], "2026-12-18T04:30:00+00:00");
+  assert.deepEqual(JSON.parse(rows[1][index("limitations")]), ["Potential identification only."]);
+  assert.deepEqual(
+    JSON.parse(rows[1][index("ip_classification_special_purpose_overlaps")]),
+    [{ network: "192.0.2.0/24", name: "documentation" }],
+  );
+});
+
+test("camera CSV neutralizes formula-leading metadata and creates a safe filename", () => {
+  const rows = parseCsv(buildCameraCsv({
+    target: "2001:db8::1",
+    camera_identifications: [{
+      ip_address: "2001:db8::1",
+      result_label: "potential_camera",
+      possible_model: "=HYPERLINK(\"bad\")",
+      geographic_association: { city: "+SUM(A1:A2)" },
+    }],
+  }));
+
+  assert.equal(rows[1][rows[0].indexOf("possible_model")], `'=HYPERLINK("bad")`);
+  assert.equal(rows[1][rows[0].indexOf("geographic_city")], "'+SUM(A1:A2)");
+  assert.equal(
+    createCameraFilename({ target: "2001:db8::1" }),
+    "camera-identification-2001-db8-1.csv",
   );
 });

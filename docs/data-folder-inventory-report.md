@@ -185,13 +185,18 @@ substantial memory.
 
 **Not verified by this inspection:**
 
-- Local artifact provenance beyond the filename and existing manifest.
-- Vendor release identity.
+- Teacher's original DB-IP download history and exact vendor release identity.
 - Adjacent license or README at the local copy.
 - Compliance of this copy with the DB-IP Lite attribution requirement.
 - Geographic accuracy or physical endpoint location.
 
 No file was modified, renamed, copied, or downloaded.
+
+**Subsequent provenance confirmation (2026-12-17):** The student confirmed
+that their professor/teacher supplied the local CSV directly for the project.
+This confirms the local handoff only; it does not verify how the teacher
+obtained the file or independently confirm its DB-IP release. The recorded
+SHA-256 remains a content check against the manifest baseline.
 
 ## 7. Existing Manifest Comparison
 
@@ -268,8 +273,8 @@ beyond the listed seven files.
    decides to remove or consolidate duplicate scripts.
 9. Add dataset/license attribution and a link to the project manifest in any
    future display that uses the source.
-10. Before deployment, verify the local artifact provenance and local copy's
-    license/attribution status.
+10. Before deployment, retain evidence for the teacher's original DB-IP
+    download history and verify the local copy's license/attribution status.
 
 Final status:
 

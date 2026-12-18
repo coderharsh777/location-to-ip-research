@@ -45,32 +45,70 @@ function fakeDocument() {
   return { createElement: (tagName) => fakeElement(tagName) };
 }
 
-function fakeLeaflet() {
+function fakeLeaflet({ withCountryLayer = false } = {}) {
   const state = {
     mapCreations: 0,
     mapOptions: null,
     setViews: [],
     fitBoundsCalls: [],
+    invalidateCount: 0,
+    zoomControlPosition: null,
+    mapEvents: {},
     featureGroups: [],
     circleMarkers: [],
     searchMarkers: [],
     popups: [],
     renderer: { type: "canvas-renderer" },
     graticuleLines: 0,
+    layerGroups: [],
+    countryLabelMarkers: [],
+    panes: {},
+    currentCenter: [0, 0],
+    currentZoom: 1,
+    countryLayer: null,
+    tileLayerCalls: 0,
   };
   const map = {
     setView(coordinates, zoom) {
       state.setViews.push({ coordinates, zoom });
+      state.currentCenter = coordinates;
+      state.currentZoom = zoom;
       return this;
     },
     fitBounds(bounds, options) {
       state.fitBoundsCalls.push({ bounds, options });
+      state.currentZoom = options?.maxZoom || state.currentZoom;
+      return this;
+    },
+    invalidateSize() {
+      state.invalidateCount += 1;
+      return this;
+    },
+    createPane(name) {
+      state.panes[name] = { style: {} };
+      return state.panes[name];
+    },
+    getZoom() {
+      return state.currentZoom;
+    },
+    getSize() {
+      return { x: 1000, y: 600 };
+    },
+    latLngToContainerPoint([latitude, longitude]) {
+      const scale = 1.5 * (2 ** (state.currentZoom - 1));
+      return {
+        x: 500 + (longitude - state.currentCenter[1]) * scale,
+        y: 300 - (latitude - state.currentCenter[0]) * scale,
+      };
+    },
+    on(name, callback) {
+      state.mapEvents[name] = callback;
       return this;
     },
   };
 
   function group() {
-    return {
+    const created = {
       layers: [],
       addTo() {
         return this;
@@ -79,14 +117,20 @@ function fakeLeaflet() {
         this.layers.push(layer);
         return this;
       },
+      removeLayer(layer) {
+        this.layers = this.layers.filter((current) => current !== layer);
+        return this;
+      },
       clearLayers() {
         this.layers = [];
       },
     };
+    state.layerGroups.push(created);
+    return created;
   }
 
   function marker(coordinates, options) {
-    return {
+    const created = {
       coordinates,
       options,
       popup: null,
@@ -95,15 +139,40 @@ function fakeLeaflet() {
         this.popup = content;
         return this;
       },
+      bindTooltip(content, options) {
+        this.tooltip = content;
+        this.tooltipOptions = options;
+        return this;
+      },
+      unbindTooltip() {
+        this.tooltip = null;
+        this.tooltipOptions = null;
+        return this;
+      },
       on(eventName, callback) {
         this.events[eventName] = callback;
         return this;
       },
+      setStyle(style) {
+        this.style = style;
+        return this;
+      },
+      setIcon(icon) {
+        this.options.icon = icon;
+        return this;
+      },
     };
+    return created;
   }
 
   const leaflet = {
     CRS: { EPSG4326: { code: "EPSG:4326" } },
+    control: {
+      zoom(options) {
+        state.zoomControlPosition = options.position;
+        return { addTo() { return this; } };
+      },
+    },
     map(_element, options) {
       state.mapCreations += 1;
       state.mapOptions = options;
@@ -127,13 +196,21 @@ function fakeLeaflet() {
     },
     marker(coordinates, options) {
       const created = marker(coordinates, options);
-      state.searchMarkers.push(created);
+      if (options.pane === "country-labels") {
+        state.countryLabelMarkers.push(created);
+      } else {
+        state.searchMarkers.push(created);
+      }
       return created;
     },
     circleMarker(coordinates, options) {
       const created = marker(coordinates, options);
       state.circleMarkers.push(created);
       return created;
+    },
+    tileLayer() {
+      state.tileLayerCalls += 1;
+      return { addTo() { return this; } };
     },
     popup(options) {
       const popup = {
@@ -170,6 +247,23 @@ function fakeLeaflet() {
     },
     state,
   };
+  if (withCountryLayer) {
+    leaflet.geoJSON = (data, options) => {
+      const layer = {
+        data,
+        options,
+        addTo() {
+          state.countryLayer = this;
+          return this;
+        },
+        setStyle(style) {
+          this.style = style;
+          return this;
+        },
+      };
+      return layer;
+    };
+  }
   return leaflet;
 }
 
@@ -177,7 +271,9 @@ function mapElements() {
   return {
     mapElement: fakeElement("div"),
     markerCountElement: fakeElement("span"),
+    countsElement: fakeElement("div"),
     emptyElement: fakeElement("p"),
+    basemapStatusElement: fakeElement("p"),
     statusElement: fakeElement("p"),
   };
 }
@@ -228,6 +324,22 @@ function findTags(element, tagName) {
   ];
 }
 
+async function createMapView(leaflet, elements = mapElements()) {
+  const collection = JSON.parse(readFileSync(
+    require.resolve("../../web/frontend/data/ne_110m_admin_0_countries.geojson"),
+    "utf8",
+  ));
+  const view = mapViewModule.create(
+    elements,
+    leaflet,
+    fakeDocument(),
+    (callback) => callback(),
+    async () => ({ ok: true, json: async () => collection }),
+  );
+  assert.equal(await view.basemapReady, true);
+  return { view, elements };
+}
+
 test("validates coordinate bounds and omits missing or malformed candidate coordinates", () => {
   assert.equal(mapViewModule.isValidCoordinate(-90, -180), true);
   assert.equal(mapViewModule.isValidCoordinate(90, 180), true);
@@ -256,7 +368,7 @@ test("validates coordinate bounds and omits missing or malformed candidate coord
   assert.deepEqual(collected.candidates.map((entry) => entry.family), ["ipv4", "ipv6"]);
 });
 
-test("creates differentiated Canvas markers, a separate search centre, and exact counts", () => {
+test("uses small fixed-radius family dots, a separate search centre, and exact counts", () => {
   const leaflet = fakeLeaflet();
   const elements = mapElements();
   const view = mapViewModule.create(elements, leaflet, fakeDocument(), (callback) => callback());
@@ -279,7 +391,13 @@ test("creates differentiated Canvas markers, a separate search centre, and exact
   assert.equal(leaflet.state.mapCreations, 1);
   assert.equal(leaflet.state.mapOptions.crs, leaflet.CRS.EPSG4326);
   assert.equal(leaflet.state.mapOptions.preferCanvas, true);
-  assert.equal(leaflet.state.graticuleLines, 20);
+  assert.equal(leaflet.state.mapOptions.minZoom, 1);
+  assert.equal(leaflet.state.mapOptions.dragging, true);
+  assert.equal(leaflet.state.mapOptions.touchZoom, true);
+  assert.equal(leaflet.state.mapOptions.scrollWheelZoom, true);
+  assert.equal(leaflet.state.zoomControlPosition, "bottomleft");
+  assert.equal(leaflet.state.invalidateCount, 1);
+  assert.equal(leaflet.state.graticuleLines, 0);
   assert.equal(leaflet.state.searchMarkers.length, 1);
   assert.deepEqual(leaflet.state.searchMarkers[0].coordinates, [1, 2]);
   assert.equal(leaflet.state.circleMarkers.length, 2);
@@ -287,11 +405,18 @@ test("creates differentiated Canvas markers, a separate search centre, and exact
   assert.deepEqual(leaflet.state.circleMarkers[1].coordinates, [3, 4]);
   assert.equal(leaflet.state.circleMarkers[0].options.renderer, leaflet.state.renderer);
   assert.equal(leaflet.state.circleMarkers[1].options.renderer, leaflet.state.renderer);
-  assert.notEqual(leaflet.state.circleMarkers[0].options.radius, leaflet.state.circleMarkers[1].options.radius);
-  assert.ok(leaflet.state.circleMarkers[1].options.dashArray);
+  assert.equal(leaflet.state.circleMarkers[0].options.radius, 2.2);
+  assert.equal(leaflet.state.circleMarkers[1].options.radius, 2.2);
+  assert.equal(leaflet.state.circleMarkers[0].options.fillColor, "#38e1ff");
+  assert.equal(leaflet.state.circleMarkers[1].options.fillColor, "#a78bfa");
+  assert.notEqual(
+    leaflet.state.circleMarkers[0].options.fillColor,
+    leaflet.state.circleMarkers[1].options.fillColor,
+  );
+  assert.ok(leaflet.state.circleMarkers[0].options.weight < 1);
   assert.equal(
     elements.markerCountElement.textContent,
-    "2 candidate records · 2 coordinate markers · 1 omitted",
+    "2 candidate records · 2 visible spots · 1 omitted",
   );
   assert.match(elements.statusElement.textContent, /1 IPv4, 1 IPv6/);
   assert.match(elements.statusElement.textContent, /1 omitted/);
@@ -300,7 +425,7 @@ test("creates differentiated Canvas markers, a separate search centre, and exact
 
   view.update(result());
   assert.equal(leaflet.state.mapCreations, 1);
-  assert.equal(leaflet.state.circleMarkers.length, 4);
+  assert.equal(leaflet.state.circleMarkers.length, 2);
   assert.equal(leaflet.state.featureGroups[0].layers.length, 2);
 });
 
@@ -338,6 +463,200 @@ test("renders popup data through text nodes rather than interpreting dataset HTM
   assert.match(flattenText(popup), /192\.0\.2\.0/);
 });
 
+test("renders worldwide record popup dataset values as text nodes", () => {
+  const payload = '<img src=x onerror="alert(1)">';
+  const popup = mapViewModule.createWorldwideRecordPopup(
+    {
+      address_family: 4,
+      ip_start: payload,
+      city: payload,
+    },
+    fakeDocument(),
+  );
+
+  assert.match(flattenText(popup), new RegExp(payload.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.equal(findTags(popup, "img").length, 0);
+
+  const leaflet = fakeLeaflet();
+  const view = mapViewModule.create(mapElements(), leaflet, fakeDocument(), (callback) => callback());
+  view.updateWorldwideRecords({
+    records: [{
+      address_family: 4,
+      ip_start: payload,
+      city: payload,
+      latitude: 0,
+      longitude: 0,
+    }],
+    total_count: 1,
+  });
+  assert.equal(typeof leaflet.state.circleMarkers.at(-1).popup, "object");
+  assert.equal(findTags(leaflet.state.circleMarkers.at(-1).popup, "img").length, 0);
+});
+
+test("Pakistan search remains boundary-filtered and low zoom uses country summaries, not points", async () => {
+  const leaflet = fakeLeaflet({ withCountryLayer: true });
+  const { view } = await createMapView(leaflet);
+  const inside = candidate({
+    country: "PK",
+    latitude: 24.8607,
+    longitude: 67.0011,
+  });
+  const outside = candidate({
+    country: "PK",
+    latitude: 0,
+    longitude: 0,
+  });
+
+  const counts = view.update({
+    country: "PK",
+    latitude: 24.8607,
+    longitude: 67.0011,
+    candidates: { ipv4: [inside, outside], ipv6: [] },
+  });
+  assert.equal(counts.plottedCount, 1);
+  assert.equal(counts.omittedCount, 1);
+  assert.deepEqual(leaflet.state.featureGroups[0].layers[0].coordinates, [
+    inside.latitude,
+    inside.longitude,
+  ]);
+  assert.equal(leaflet.state.featureGroups[0].layers[0].options.radius, 2.2);
+
+  const circleMarkerCount = leaflet.state.circleMarkers.length;
+  view.updateWorldwideCountrySummaries({
+    country: "PK",
+    family: "all",
+    summaries: [
+      { country_code: "PK", total_count: 9000, ipv4_count: 7000, ipv6_count: 2000 },
+    ],
+  });
+  assert.equal(leaflet.state.circleMarkers.length, circleMarkerCount);
+  assert.equal(leaflet.state.featureGroups[2].layers.length, 0);
+  assert.equal(typeof leaflet.state.countryLayer.style, "function");
+  const pakistan = leaflet.state.countryLayer.data.features.find(
+    (feature) => feature.properties.iso2 === "PK",
+  );
+  assert.ok(leaflet.state.countryLayer.style(pakistan).fillOpacity > 0.64);
+});
+
+test("worldwide country selection zooms to real boundary bounds and preserves source aggregates", async () => {
+  const leaflet = fakeLeaflet({ withCountryLayer: true });
+  const { view, elements } = await createMapView(leaflet);
+
+  assert.equal(view.zoomToCountry("IN"), true);
+  assert.equal(leaflet.state.fitBoundsCalls.length, 1);
+  assert.ok(leaflet.state.fitBoundsCalls[0].bounds.coordinates.length === 2);
+  assert.equal(view.zoomToCountry("ZZ"), false);
+
+  view.updateWorldwideCountrySummaries({
+    family: "ipv4",
+    database_record_count: 7_786_864,
+    summaries: [
+      { country_code: "IN", total_count: 100, ipv4_count: 70, ipv6_count: 30 },
+    ],
+  });
+  assert.match(elements.countsElement.textContent, /DB records [\d,]+/);
+  assert.match(elements.countsElement.textContent, /API returned 70/);
+  assert.match(elements.countsElement.textContent, /visible spots 0/);
+  assert.match(elements.statusElement.textContent, /DB-IP country aggregates/);
+  assert.equal(leaflet.state.featureGroups[2].layers.length, 0);
+
+  view.updateWorldwideCountrySummaries({
+    country: "",
+    summaries: [
+      { country_code: "", total_count: 12, ipv4_count: 5, ipv6_count: 7 },
+    ],
+  });
+  assert.match(elements.statusElement.textContent, /Unknown country: 1 country summaries/);
+});
+
+test("candidate focus uses its real DB-IP coordinates and updates selected marker styling", async () => {
+  const leaflet = fakeLeaflet({ withCountryLayer: true });
+  const { view, elements } = await createMapView(leaflet);
+  const selected = candidate({ latitude: 28.6139, longitude: 77.209 });
+  view.update({
+    latitude: selected.latitude,
+    longitude: selected.longitude,
+    database_record_count: 7_786_864,
+    returned_candidate_count: 1,
+    candidates: { ipv4: [selected], ipv6: [] },
+  });
+
+  assert.equal(view.focusCandidate(selected), true);
+  assert.deepEqual(leaflet.state.currentCenter, [selected.latitude, selected.longitude]);
+  assert.equal(leaflet.state.currentZoom, 11);
+  assert.equal(leaflet.state.circleMarkers.at(-1).style.color, "#e4fbff");
+  assert.match(elements.countsElement.textContent, /API returned 1/);
+  assert.equal(view.focusCandidate({ latitude: 100, longitude: 0 }), false);
+});
+
+test("groups co-located API records into one fixed-size dot and replaces old viewport dots", async () => {
+  const leaflet = fakeLeaflet({ withCountryLayer: true });
+  const { view, elements } = await createMapView(leaflet);
+  const records = [
+    {
+      address_family: 4,
+      ip_start: "203.0.113.1",
+      country: "PK",
+      latitude: 24.8607,
+      longitude: 67.0011,
+    },
+    {
+      address_family: 6,
+      ip_start: "2001:db8::1",
+      country: "PK",
+      latitude: 24.8607,
+      longitude: 67.0011,
+    },
+    {
+      address_family: 4,
+      ip_start: "198.51.100.1",
+      country: "PK",
+      latitude: 0,
+      longitude: 0,
+    },
+  ];
+  let selectedEntries = null;
+  view.updateWorldwideRecords(
+    {
+      country: "PK",
+      records,
+      total_count: 100,
+      ipv4_count: 60,
+      ipv6_count: 40,
+      database_record_count: 7_786_864,
+    },
+    (entries) => { selectedEntries = entries; },
+  );
+
+  const currentLayer = leaflet.state.featureGroups[2];
+  assert.equal(currentLayer.layers.length, 1);
+  assert.match(elements.countsElement.textContent, /filtered 100/);
+  assert.match(elements.countsElement.textContent, /API returned 3/);
+  assert.match(elements.countsElement.textContent, /clustered records 2/);
+  const marker = currentLayer.layers[0];
+  assert.deepEqual(marker.coordinates, [records[0].latitude, records[0].longitude]);
+  assert.ok(marker.options.radius > 2.2);
+  assert.equal(marker.tooltip, undefined);
+  assert.match(flattenText(marker.popup), /2 candidate associations share these coordinates/);
+  marker.events.click();
+  assert.equal(selectedEntries.length, 2);
+
+  const nextRecord = {
+    address_family: 4,
+    ip_start: "192.0.2.1",
+    country: "PK",
+    latitude: 33.6844,
+    longitude: 73.0479,
+  };
+  view.updateWorldwideRecords({ country: "PK", records: [nextRecord] });
+  assert.equal(currentLayer.layers.length, 1);
+  assert.deepEqual(currentLayer.layers[0].coordinates, [
+    nextRecord.latitude,
+    nextRecord.longitude,
+  ]);
+  assert.equal(currentLayer.layers[0].options.radius, 2.2);
+});
+
 test("groups co-located IPv4 and IPv6 records and paginates safe popup details", () => {
   const leaflet = fakeLeaflet();
   const elements = mapElements();
@@ -358,8 +677,7 @@ test("groups co-located IPv4 and IPv6 records and paginates safe popup details",
   });
 
   assert.equal(leaflet.state.circleMarkers.length, 1);
-  assert.equal(leaflet.state.circleMarkers[0].options.radius, 9);
-  assert.ok(leaflet.state.circleMarkers[0].options.dashArray);
+  assert.ok(leaflet.state.circleMarkers[0].options.radius > 2.2);
   leaflet.state.circleMarkers[0].events.click();
 
   const popup = leaflet.state.popups[0].content;
@@ -371,9 +689,114 @@ test("groups co-located IPv4 and IPv6 records and paginates safe popup details",
   assert.match(flattenText(popup), /198\.51\.100\.1/);
 });
 
-test("map source has no tile layer or external URL configuration", () => {
+test("satellite tiles stay disabled until a provider URL and attribution are configured", () => {
   const source = readFileSync(require.resolve("../../web/frontend/map-view.js"), "utf8");
-  assert.doesNotMatch(source, /tileLayer|https?:\/\//i);
+  assert.match(source, /mapConfig\.satelliteEnabled\s*&&\s*mapConfig\.tileUrl\s*&&\s*mapConfig\.tileAttribution/);
+  assert.equal(mapViewModule.mapConfig.tileUrl, "");
+  assert.equal(mapViewModule.mapConfig.tileAttribution, "");
+  assert.equal(mapViewModule.mapConfig.satelliteEnabled, false);
+});
+
+test("loads the full local country collection and retains Pakistan geometry", async () => {
+  const assetPath = require.resolve(
+    "../../web/frontend/data/ne_110m_admin_0_countries.geojson",
+  );
+  const collection = JSON.parse(readFileSync(assetPath, "utf8"));
+  const leaflet = fakeLeaflet({ withCountryLayer: true });
+  const elements = mapElements();
+  const requests = [];
+  const view = mapViewModule.create(
+    elements,
+    leaflet,
+    fakeDocument(),
+    (callback) => callback(),
+    async (url, options) => {
+      requests.push({ url, options });
+      return { ok: true, json: async () => collection };
+    },
+  );
+
+  assert.equal(await view.basemapReady, true);
+  assert.deepEqual(requests.map((request) => request.url), [
+    "/static/data/ne_110m_admin_0_countries.geojson",
+  ]);
+  assert.equal(requests[0].options.credentials, "same-origin");
+  assert.equal(elements.basemapStatusElement.hidden, true);
+  assert.equal(collection.features.length, 177);
+  assert.equal(leaflet.state.countryLayer.data.features.length, 177);
+  assert.ok(collection.features.some((feature) => feature.properties.iso2 === "PK"));
+  assert.equal(leaflet.state.countryLayer.options.interactive, false);
+  assert.match(leaflet.state.countryLayer.options.attribution, /Country boundaries.*Natural Earth/);
+  assert.equal(leaflet.state.countryLayer.options.style.fillColor, "#0a1927");
+  assert.equal(leaflet.state.panes["country-boundaries"].style.zIndex, "250");
+  assert.equal(leaflet.state.panes["country-labels"], undefined);
+  assert.equal(leaflet.state.countryLabelMarkers.length, 0);
+  assert.equal(leaflet.state.graticuleLines, 0);
+  assert.equal(leaflet.state.tileLayerCalls, 0);
+  assert.equal(mapViewModule.mapConfig.tileUrl, "");
+  assert.equal(mapViewModule.mapConfig.defaultCountry, "");
+  assert.equal(mapViewModule.mapConfig.searchDefaultCountry, "");
+  assert.deepEqual(mapViewModule.mapConfig.defaultCenter, [0, 0]);
+  assert.equal(mapViewModule.mapConfig.defaultZoom, 1);
+  assert.equal(mapViewModule.mapConfig.minZoom, 1);
+  assert.equal(mapViewModule.mapConfig.satelliteEnabled, false);
+});
+
+test("defaults navigation to worldwide while retaining Pakistan as a country option", () => {
+  const appSource = readFileSync(require.resolve("../../web/frontend/app.js"), "utf8");
+  const htmlSource = readFileSync(require.resolve("../../web/frontend/index.html"), "utf8");
+
+  assert.match(appSource, /let activeMode = "worldwide";/);
+  assert.match(appSource, /let activeCountry = DEFAULT_WORLDWIDE_COUNTRY;/);
+  assert.match(appSource, /params\.set\("country", activeCountry === "__unknown__" \? "" : activeCountry\)/);
+  assert.match(htmlSource, /data-mode="worldwide" role="tab" aria-selected="true">WORLDWIDE/);
+  assert.match(htmlSource, /<option value="" selected>All countries<\/option>/);
+  assert.match(htmlSource, /<option value="PK">PK<\/option>/);
+  assert.match(appSource, /unknownOption\.value = "__unknown__"/);
+  assert.match(appSource, /activeCountry === "__unknown__" \? "" : activeCountry/);
+  assert.equal(mapViewModule.mapConfig.defaultCountry, "");
+  assert.equal(mapViewModule.mapConfig.searchDefaultCountry, "");
+});
+
+test("worldwide map refreshes on pan and zoom using bounded viewport data at higher detail", () => {
+  const appSource = readFileSync(require.resolve("../../web/frontend/app.js"), "utf8");
+
+  assert.match(appSource, /mapView\.map\.on\("moveend", scheduleWorldwideRefresh\)/);
+  assert.match(appSource, /mapView\.map\.on\("zoomend", scheduleWorldwideRefresh\)/);
+  assert.match(
+    appSource,
+    /const endpoint = detailed\s*\? "\/api\/worldwide\/records"\s*:\s*"\/api\/worldwide\/country-summaries"/,
+  );
+  assert.match(appSource, /limit: "500"/);
+  assert.match(appSource, /params\.set\("country", activeCountry === "__unknown__" \? "" : activeCountry\)/);
+});
+
+test("uses worldwide map defaults and removes markers absent from a refreshed scope", () => {
+  const leaflet = fakeLeaflet();
+  const elements = mapElements();
+  const view = mapViewModule.create(elements, leaflet, fakeDocument(), (callback) => callback());
+
+  assert.deepEqual(mapViewModule.mapConfig.defaultCenter, [0, 0]);
+  assert.equal(mapViewModule.mapConfig.defaultCountry, "");
+  assert.equal(mapViewModule.mapConfig.defaultZoom, 1);
+  assert.equal(leaflet.state.mapOptions.minZoom, 1);
+  assert.equal(mapViewModule.mapConfig.satelliteEnabled, false);
+  view.update(result());
+  assert.equal(leaflet.state.featureGroups[0].layers.length, 2);
+
+  view.update(result({
+    candidates: {
+      ipv4: [candidate()],
+      ipv6: [],
+    },
+  }));
+  assert.equal(leaflet.state.featureGroups[0].layers.length, 1);
+
+  view.resetView();
+  assert.deepEqual(
+    leaflet.state.setViews.at(-1),
+    { coordinates: [0, 0], zoom: 1 },
+  );
 });
 
 test("renders all 10,000 retained candidates in scheduled Canvas batches", () => {
@@ -412,6 +835,6 @@ test("renders all 10,000 retained candidates in scheduled Canvas batches", () =>
   assert.equal(scheduledFrames, 6);
   assert.equal(
     elements.markerCountElement.textContent,
-    "10,000 candidate records · 1,360 coordinate markers · 0 omitted",
+    "10,000 candidate records · 1,360 visible spots · 0 omitted",
   );
 });

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import os
 import time
 import uuid
@@ -17,11 +18,13 @@ from location_ip_research.models.discovery_result import (
 )
 from location_ip_research.services.distance_calculator import (
     DEFAULT_MAX_SEARCH_RADIUS_KM,
+    EARTH_RADIUS_KM,
     validate_coordinates,
     validate_max_radius,
     validate_radius,
 )
 from location_ip_research.services.geographic_matcher import GeographicMatcher
+from location_ip_research.services.spatial_index import SpatialIndex
 
 
 class DiscoveryEngine:
@@ -105,6 +108,114 @@ class DiscoveryEngine:
                             "malformed_row": "skipped_malformed_rows",
                             "invalid_ip_range": "skipped_invalid_ip_ranges",
                         }.get(reason, f"skipped_{reason}")
+                        counts[key] += 1
+
+        duration = time.perf_counter() - started
+        returned_candidate_count = len(ipv4_candidates) + len(ipv6_candidates)
+        return DiscoveryResult(
+            search_id=actual_search_id,
+            latitude=search_latitude,
+            longitude=search_longitude,
+            search_radius_km=radius,
+            dataset_name=dataset.dataset_name,
+            dataset_release_identifier=dataset.dataset_release_identifier,
+            provenance_status=dataset.provenance_status,
+            source_provenance=dataset.provenance(),
+            processing_duration_seconds=duration,
+            records_examined=counts["records_examined"],
+            candidate_records_found=counts["total_candidate_count"],
+            total_candidate_count=counts["total_candidate_count"],
+            returned_candidate_count=returned_candidate_count,
+            candidates_truncated=counts["total_candidate_count"] > returned_candidate_count,
+            ipv4_candidates=counts["ipv4_candidates"],
+            ipv6_candidates=counts["ipv6_candidates"],
+            skipped_missing_coordinates=counts["skipped_missing_coordinates"],
+            skipped_invalid_coordinates=counts["skipped_invalid_coordinates"],
+            skipped_invalid_ip_ranges=counts["skipped_invalid_ip_ranges"],
+            skipped_malformed_rows=counts["skipped_malformed_rows"],
+            records_outside_radius=counts["records_outside_radius"],
+            candidates_ipv4=tuple(ipv4_candidates),
+            candidates_ipv6=tuple(ipv6_candidates),
+        )
+
+    def discover_from_spatial_index(
+        self,
+        index: SpatialIndex,
+        latitude: float,
+        longitude: float,
+        radius_km: float,
+        *,
+        search_id: Optional[str] = None,
+    ) -> DiscoveryResult:
+        """Search the SQLite RTree, then apply the canonical Haversine matcher."""
+        search_latitude, search_longitude = validate_coordinates(latitude, longitude)
+        radius = validate_radius(radius_km, self.max_radius_km)
+        actual_search_id = search_id or str(uuid.uuid4())
+        dataset = self._load_dataset_identity()
+        started = time.perf_counter()
+        south, north, longitude_ranges = _radius_search_bounds(
+            search_latitude,
+            search_longitude,
+            radius,
+        )
+
+        ipv4_candidates: list[CandidateAssociation] = []
+        ipv6_candidates: list[CandidateAssociation] = []
+        counts = {
+            "records_examined": 0,
+            "total_candidate_count": 0,
+            "ipv4_candidates": 0,
+            "ipv6_candidates": 0,
+            "skipped_missing_coordinates": 0,
+            "skipped_invalid_coordinates": 0,
+            "skipped_invalid_ip_ranges": 0,
+            "skipped_malformed_rows": 0,
+            "records_outside_radius": 0,
+        }
+
+        for record in index.iter_records_in_bounds(
+            south,
+            north,
+            longitude_ranges,
+        ):
+            counts["records_examined"] += 1
+            row = [
+                record["ip_start"],
+                record["ip_end"],
+                record["continent"] or "",
+                record["country"] or "",
+                record["region"] or "",
+                record["city"] or "",
+                str(record["latitude"]),
+                str(record["longitude"]),
+            ]
+            outcome = self.matcher.match_row(
+                row,
+                search_id=actual_search_id,
+                search_latitude=search_latitude,
+                search_longitude=search_longitude,
+                search_radius_km=radius,
+                dataset=dataset,
+            )
+            if outcome.candidate is not None:
+                counts["total_candidate_count"] += 1
+                if outcome.candidate.address_family == 4:
+                    counts["ipv4_candidates"] += 1
+                    target = ipv4_candidates
+                else:
+                    counts["ipv6_candidates"] += 1
+                    target = ipv6_candidates
+                if len(ipv4_candidates) + len(ipv6_candidates) < self.candidate_limit:
+                    target.append(outcome.candidate)
+            elif "outside_radius" in outcome.skip_reasons:
+                counts["records_outside_radius"] += 1
+            else:
+                for reason in outcome.skip_reasons:
+                    key = {
+                        "malformed_row": "skipped_malformed_rows",
+                        "invalid_ip_range": "skipped_invalid_ip_ranges",
+                    }.get(reason, f"skipped_{reason}")
+                    if key in counts:
                         counts[key] += 1
 
         duration = time.perf_counter() - started
@@ -220,3 +331,36 @@ class DiscoveryEngine:
             attribution_status="not_recorded",
             checksum_verification_status="not_recorded",
         )
+
+
+def _radius_search_bounds(
+    latitude: float,
+    longitude: float,
+    radius_km: float,
+) -> tuple[float, float, tuple[tuple[float, float], ...]]:
+    angular_radius = radius_km / EARTH_RADIUS_KM
+    latitude_delta = math.degrees(angular_radius)
+    south = max(-90.0, latitude - latitude_delta)
+    north = min(90.0, latitude + latitude_delta)
+
+    if south <= -90.0 or north >= 90.0:
+        return south, north, ((-180.0, 180.0),)
+
+    longitude_ratio = min(
+        1.0,
+        math.sin(angular_radius) / math.cos(math.radians(latitude)),
+    )
+    longitude_delta = math.degrees(math.asin(longitude_ratio))
+    west = longitude - longitude_delta
+    east = longitude + longitude_delta
+    if west < -180.0:
+        return south, north, (
+            (-180.0, east),
+            (west + 360.0, 180.0),
+        )
+    if east > 180.0:
+        return south, north, (
+            (-180.0, east - 360.0),
+            (west, 180.0),
+        )
+    return south, north, ((west, east),)

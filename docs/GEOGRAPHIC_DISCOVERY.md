@@ -145,10 +145,12 @@ endpoint, and a result is not proof that an IP range, device, user, or
 subscriber is physically within the requested area. The engine does not
 calculate a confidence percentage or claim geographic accuracy.
 
-The October 2026 release identifier and local file provenance remain subject
-to the status recorded in `dataset_manifest.json`; discovery does not resolve
-those uncertainties. Review the vendor's current terms and confirm the local
-artifact's provenance before distributing derived results.
+The CSV was supplied to the student by their professor/teacher, establishing
+the local handoff. DB-IP is identified as the original publisher from dataset
+information, but the teacher's original download history is unverified. The
+October 2026 release remains inferred from the filename. Discovery does not
+resolve these uncertainties; confirm the original download history and review
+the vendor's current terms before distributing derived results.
 
 ## Performance and future indexing
 

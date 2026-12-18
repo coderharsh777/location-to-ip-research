@@ -1,0 +1,216 @@
+41.138.128.0,41.138.128.255,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+41.138.129.0,41.138.129.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+41.138.130.0,41.138.130.255,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+41.138.131.0,41.138.133.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+41.138.134.0,41.138.135.255,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+41.138.136.0,41.138.139.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+41.138.140.0,41.138.143.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+41.138.144.0,41.138.159.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+41.188.64.0,41.188.64.255,AF,MR,Nouakchott Nord,Dar Naim,18.2987,-15.9581
+41.188.65.0,41.188.65.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.66.0,41.188.66.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+41.188.67.0,41.188.67.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+41.188.68.0,41.188.73.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.74.0,41.188.74.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+41.188.75.0,41.188.78.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.79.0,41.188.79.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+41.188.80.0,41.188.80.255,AF,MR,Trarza,KeurMassène,16.5385,-16.2149
+41.188.81.0,41.188.81.255,AF,MR,Nouakchott Nord,Nouakchott,18.1085,-15.9792
+41.188.82.0,41.188.83.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.84.0,41.188.84.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+41.188.85.0,41.188.85.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+41.188.86.0,41.188.91.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.92.0,41.188.92.255,AF,MR,Trarza,Mederdra,16.9226,-15.6565
+41.188.93.0,41.188.95.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.96.0,41.188.99.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+41.188.100.0,41.188.101.2,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.101.3,41.188.101.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+41.188.102.0,41.188.103.5,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.103.6,41.188.103.255,AF,MR,Tiris-Zemmour,Fderîck,22.678,-12.711
+41.188.104.0,41.188.105.37,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.105.38,41.188.105.255,AF,MR,Nouakchott West,Ksar,18.0995,-15.9574
+41.188.106.0,41.188.107.19,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.107.20,41.188.107.255,AF,MR,,Nouakchott,18.0858,-15.9785
+41.188.108.0,41.188.109.4,AF,MR,Dakhlet-Nouadhibou,Nouadhibou,20.9419,-17.0384
+41.188.109.5,41.188.109.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+41.188.110.0,41.188.110.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+41.188.111.0,41.188.112.15,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.112.16,41.188.112.19,AF,MR,Nouakchott Nord,Dar Naim,18.2987,-15.9581
+41.188.112.20,41.188.113.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.114.0,41.188.115.28,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+41.188.115.29,41.188.115.223,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+41.188.115.224,41.188.117.2,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+41.188.117.3,41.188.117.255,AF,MR,Tiris-Zemmour,Zouérat,22.7354,-12.4713
+41.188.118.0,41.188.118.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.119.0,41.188.119.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+41.188.120.0,41.188.121.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.122.0,41.188.122.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+41.188.123.0,41.188.123.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.188.124.0,41.188.124.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+41.188.125.0,41.188.125.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+41.188.126.0,41.188.127.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+41.221.221.0,41.221.221.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+41.223.96.0,41.223.97.255,AF,MR,Nouakchott Ouest,Nouakchott,18.0735,-15.9582
+41.223.98.0,41.223.99.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+45.83.139.0,45.83.139.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+57.82.168.0,57.82.169.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+82.151.64.0,82.151.66.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+82.151.67.0,82.151.67.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+82.151.68.0,82.151.69.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+82.151.70.0,82.151.70.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+82.151.71.0,82.151.71.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+82.151.72.0,82.151.75.15,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+82.151.75.16,82.151.75.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+82.151.76.0,82.151.76.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+82.151.77.0,82.151.77.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+82.151.78.0,82.151.78.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+82.151.79.0,82.151.79.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+82.151.80.0,82.151.81.255,AF,MR,Nouakchott Nord,Nouakchott,18.1085,-15.9792
+82.151.82.0,82.151.82.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+82.151.83.0,82.151.83.255,AF,MR,Nouakchott Nord,Dar Naim,18.2987,-15.9581
+82.151.84.0,82.151.85.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+82.151.86.0,82.151.89.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+82.151.90.0,82.151.90.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+82.151.91.0,82.151.95.255,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+102.36.184.0,102.36.184.255,AF,MR,Nouakchott Sud,Nouakchott (La Capitale),18.0934,-15.9749
+102.36.185.0,102.36.185.255,AF,MR,Nouakchott Ouest,Nouakchott,18.0735,-15.9582
+102.36.186.0,102.36.186.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+102.36.187.0,102.36.187.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+102.202.11.0,102.202.11.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+102.205.52.0,102.205.52.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+102.205.53.0,102.205.55.255,AF,MR,Nouakchott Ouest,Nouakchott,18.0748,-16.0111
+102.205.96.0,102.205.99.255,AF,MR,Nouakchott Ouest,Nouakchott,18.0729,-15.9979
+102.205.176.0,102.205.179.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+102.206.224.0,102.206.225.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+102.206.226.0,102.206.226.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+102.206.227.0,102.206.227.255,AF,MR,Dakhlet-Nouadhibou,Nouadhibou,20.9419,-17.0384
+102.214.128.0,102.214.128.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+102.214.129.0,102.214.129.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+102.214.130.0,102.214.130.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+102.214.131.0,102.214.131.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+102.214.208.0,102.214.208.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+102.214.209.0,102.214.209.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+102.214.210.0,102.214.210.255,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+102.214.211.0,102.214.211.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+102.215.95.0,102.215.95.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+102.216.27.0,102.216.27.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+102.216.216.0,102.216.216.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+102.216.217.0,102.216.217.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+102.216.218.0,102.216.218.255,AF,MR,Hodh El Gharbi,Ayoun El Atrous,16.6614,-9.6149
+102.216.219.0,102.216.219.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+102.216.228.0,102.216.231.255,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+102.219.207.0,102.219.207.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+153.67.62.0,153.67.63.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+160.225.255.0,160.225.255.255,AF,MR,Adrar,Chinguetti,21.6399,-8.48425
+164.137.132.0,164.137.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+164.137.240.0,164.137.240.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+179.64.102.0,179.64.103.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+187.14.58.0,187.14.58.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+195.8.24.0,195.8.27.255,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+196.48.132.0,196.48.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.49.18.0,196.49.18.255,AF,MR,Nouakchott West,Nouakchott,18.0932,-15.9896
+196.56.132.0,196.56.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.57.132.0,196.57.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.58.132.0,196.58.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.196.132.0,196.196.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.197.132.0,196.197.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.198.132.0,196.198.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.199.132.0,196.199.132.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+196.223.45.0,196.223.45.255,AF,MR,Nouakchott West,Nouakchott,18.0932,-15.9896
+197.231.0.0,197.231.0.255,AF,MR,Hodh El Gharbi,Ayoun El Atrous,16.6614,-9.6149
+197.231.1.0,197.231.1.255,AF,MR,,Nouakchott,18.0858,-15.9785
+197.231.2.0,197.231.2.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+197.231.3.0,197.231.3.255,AF,MR,Guidimaka,Diogountourou,14.77,-12.2509
+197.231.4.0,197.231.4.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+197.231.5.0,197.231.5.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+197.231.6.0,197.231.6.255,AF,MR,Hodh El Gharbi,Ayoun El Atrous,16.6614,-9.6149
+197.231.7.0,197.231.7.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+197.231.8.0,197.231.8.255,AF,MR,Guidimaka,Sélibaby,15.1585,-12.1843
+197.231.9.0,197.231.9.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+197.231.10.0,197.231.10.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+197.231.11.0,197.231.11.255,AF,MR,Nouakchott North,Dar Naim,18.1081,-15.9267
+197.231.12.0,197.231.12.255,AF,MR,Nouakchott South,Arafat,18.0464,-15.9719
+197.231.13.0,197.231.13.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+197.231.14.0,197.231.14.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+197.231.15.0,197.231.15.255,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+197.231.16.0,197.231.23.255,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+197.231.24.0,197.231.26.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+197.231.27.0,197.231.27.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+197.231.28.0,197.231.31.255,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+208.122.248.0,208.122.248.31,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+212.32.86.0,212.32.86.255,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2001:470:ba0d::,2001:470:ba0d:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2001:470:eca5::,2001:470:eca5:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2001:470:fabf::,2001:470:fabf:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2001:4b28:4400::,2001:4b28:44ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Ouest,Nouakchott,18.0735,-15.9582
+2401:b60:1900::,2401:b60:190f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2600:70ff:a452::,2600:70ff:a452:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2602:814:fe58::,2602:814:fe5b:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2605:59c0:4900::,2605:59c0:49ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2605:59c0:8500::,2605:59c0:85ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2606:54c0:48c0::,2606:54c0:48c7:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a01:528:4400::,2a01:528:44ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Ouest,Nouakchott,18.0735,-15.9582
+2a02:5740:132::,2a02:5740:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a02:5741:132::,2a02:5741:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a02:5742:132::,2a02:5742:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a02:5743:132::,2a02:5743:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a02:5744:132::,2a02:5744:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a02:5745:132::,2a02:5745:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a02:5746:132::,2a02:5746:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a02:5747:132::,2a02:5747:132:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a04:4e41:131e::,2a04:4e41:131e:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a04:4e41:410f::,2a04:4e41:410f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a04:4e41:5216::,2a04:4e41:5216:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a04:4e41:780f::,2a04:4e41:780f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a07:d887:9600::,2a07:d887:96ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:4c0:9f00::,2a09:4c0:9fff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac1:4d80::,2a09:bac1:4d80:0:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac1:4da0::,2a09:bac1:4da0:0:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac1:4dc0::,2a09:bac1:4dc0:0:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac1:4de0::,2a09:bac1:4de0:0:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac2:48c0::,2a09:bac2:48c7:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac3:48c0::,2a09:bac3:48c7:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac4:4a8::,2a09:bac4:4af:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac4:14a8::,2a09:bac4:14af:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac5:4970::,2a09:bac5:4977:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a09:bac6:4970::,2a09:bac6:4977:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a0a:6044:7797::,2a0a:6044:7797:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a0c:9a46:397::,2a0c:9a46:397:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a0d:2684:97::,2a0d:2684:97:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a0e:97c0:4b98::,2a0e:97c0:4b98:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a0e:b107:2230::,2a0e:b107:2237:ffff:ffff:ffff:ffff:ffff,AF,MR,Tagant,Tîchît,18.5468,-9.90181
+2a0f:9403:b50::,2a0f:9403:b5f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a10:500:2900::,2a10:500:29ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a10:fa81:1896::,2a10:fa81:1896:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a11:f142:9000::,2a11:f142:9fff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a12:f381:4400::,2a12:f381:44ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a12:f382:4400::,2a12:f382:44ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a13:241:3500::,2a13:241:35ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a13:a5c3:d168::,2a13:a5c3:d16b:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a14:2d45:9600::,2a14:2d45:96ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a14:67c2:8c4::,2a14:67c2:8c4:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2a14:7580:cf96::,2a14:7580:cf96:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2c0f:fa0::,2c0f:fa0:ffff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2c0f:2240::,2c0f:2240:ffff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott North,Nouakchott,18.1158,-15.9942
+2c0f:2540::,2c0f:2540:ffff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Sud,Nouakchott,18.0735,-15.9582
+2c0f:2640::,2c0f:2640:0:ffff:ffff:ffff:ffff:ffff,AF,MR,Tiris-Zemmour,Zouérat,22.7354,-12.4713
+2c0f:2640:1::,2c0f:2640:2f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+2c0f:2640:30::,2c0f:2640:3f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+2c0f:2640:40::,2c0f:2640:5f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+2c0f:2640:60::,2c0f:2640:60:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+2c0f:2640:61::,2c0f:2640:6f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+2c0f:2640:70::,2c0f:2640:70:ffff:ffff:ffff:ffff:ffff,AF,MR,,Nouakchott,18.0858,-15.9785
+2c0f:2640:71::,2c0f:2640:7f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+2c0f:2640:80::,2c0f:2640:80:ffff:ffff:ffff:ffff:ffff,AF,MR,Tiris-Zemmour,Zouérat,22.7354,-12.4713
+2c0f:2640:81::,2c0f:2640:8f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.1103,-15.9994
+2c0f:2640:90::,2c0f:2640:90:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+2c0f:2640:91::,2c0f:2640:9f:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+2c0f:2640:a0::,2c0f:2640:a0:ffff:ffff:ffff:ffff:ffff,AF,MR,Tiris-Zemmour,Zouérat,22.7354,-12.4713
+2c0f:2640:a1::,2c0f:2640:af:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+2c0f:2640:b0::,2c0f:2640:b0:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Tevragh Zeina,18.0989,-15.9885
+2c0f:2640:b1::,2c0f:2640:ffff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott Ouest,Nouakchott,18.1103,-15.9994
+2c0f:4e80::,2c0f:4e80:ffff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2c0f:f998::,2c0f:f998::ffff:ffff:ffff:ffff,AF,MR,Nouakchott West,Nouakchott,18.0735,-15.9582
+2c0f:f998:0:1::,2c0f:f998:ff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
+2c0f:f998:100::,2c0f:f998:100:ffff:ffff:ffff:ffff:ffff,AF,MR,Tiris-Zemmour,Zouérat,22.7354,-12.4713
+2c0f:f998:101::,2c0f:f998:ffff:ffff:ffff:ffff:ffff:ffff,AF,MR,Nouakchott South,Nouakchott,18.0735,-15.9582
